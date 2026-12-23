@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tienda de NuviaMC</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Escribe tu nick, mira tu personaje y elige rangos, kits, llaves y spawners.">
+<meta property="og:title" content="Tienda de NuviaMC"><meta property="og:description" content="Escribe tu nick, mira tu personaje y elige rangos, kits, llaves y spawners."><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://pabel0526.github.io/nuviamc/"><meta property="og:image" content="https://pabel0526.github.io/nuviamc/img/enlace.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#38bdf8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath fill='%230b1f4b' d='M9 4h6v1h2v2h2v2h2v2h1v5h-1v2H3v-2H2v-5h1V9h2V7h2V5h2z'/%3E%3Cpath fill='%23fff' d='M9 6h6v1h1v2h3v2h1v4h-1v1H4v-1H3v-4h1V9h3V7h2z'/%3E%3Cpath fill='%2338bdf8' d='M4 14h16v2H4z'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Tienda web del servidor de Minecraft NuviaMC, Survival OP, en vista previa. Lo primero es decir quién eres: escribes tu nick de Java o de Bedrock y sale tu personaje en 3D sobre una isla. Dentro se eligen rangos por días, mejoras de rango, kits, recolectores, spawners, llaves de cajas y dinero del juego, y se llena un carrito con precios de ejemplo que no cobra nada. Tiene un cielo de bloques que pasa del día a la noche al bajar.">
+<style>
+@font-face{font-family:Unbounded;src:url(fonts/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Rubik;src:url(fonts/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
+/* Un día en NuviaMC: la página baja del cielo de la mañana al atardecer, la noche y otra vez la mañana. Una sola paleta en los dos temas. */
+:root{color-scheme:light;--tinta:#0b1f4b;--suave:#40547f;--cielo:#38bdf8;--claro:#cdefff;--sol:#ffd02e;--violeta:#5a41d3;--noche:#332d86;--lila:#cbc6ff;
+--px:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.n{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;line-height:1.08;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(29px,4.2vw,46px)}h3{font-size:19px}p{margin:0}ul{list-style:none;margin:0;padding:0}img{display:block;max-width:100%;height:auto}a{color:inherit}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.w{width:min(1240px,100% - 32px);margin-inline:auto}.band{position:relative;padding-block:clamp(48px,6.5vw,92px)}.cab{display:grid;gap:12px;max-width:62ch;margin-bottom:clamp(24px,3vw,40px)}.cab p{font-size:17px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px 12px;font-weight:600;line-height:1.2;color:#fff;clip-path:var(--px);background:linear-gradient(#030b22,#030b22) bottom/100% 4px no-repeat,var(--tinta)}
+.b:hover{background-color:#1d3f8c}.b:active{padding-block:10px;background-size:100% 0}.b:focus-visible,.op input:focus-visible+span{outline-offset:-7px}
+.b.sol{color:var(--tinta);background:linear-gradient(#d89a00,#d89a00) bottom/100% 4px no-repeat,var(--sol)}.b.sol:hover{background-color:#ffdf6b}.b.bl{color:var(--tinta);background:linear-gradient(#aaa3e6,#aaa3e6) bottom/100% 4px no-repeat,#fff}.b.bl:hover{background-color:#ebe8ff}
+.tira,.escalera,.scroll{position:relative}.op{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}.op legend{padding:0;margin-bottom:8px;font-weight:600}.op label{position:relative;cursor:pointer}.op input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.op span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;font-weight:500;clip-path:var(--px);background:var(--of,#e2f5ff);color:var(--ot,var(--tinta))}.op label:hover span{background:var(--oh,#c4ebff)}.op input:checked+span{background:var(--on,var(--tinta));color:var(--ont,#fff);font-weight:600}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.banco{position:absolute;left:50%;bottom:-1px;width:max(100%,1100px);max-width:none;translate:-50%;mask:linear-gradient(#000 50%,#0000 94%);pointer-events:none}
+@media(max-width:640px){.w>.tira{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(76vw,300px);gap:18px;margin-inline:-16px;padding:0 16px 10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:thin}.tira>*{scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<script>try { if (sessionStorage.getItem('nuviamc-dentro')) document.documentElement.classList.add('dentro'); } catch {}</script>
+<style>
+.dentro #puerta:not(:modal){display:none}html:has(#puerta[open]){overflow:hidden}
+#puerta{position:fixed;inset:0;width:100%;height:calc(100dvh + 120px);max-width:none;max-height:none;margin:0;overflow:hidden}#puerta::backdrop{background:none}
+#puerta .cielo{position:absolute;inset:0 0 96px;background:linear-gradient(#3fb4fb,#a5e0ff 62%,#d6f3ff)}#puerta .banco{bottom:0}#puerta .lejos{top:14%;left:0;width:260px;opacity:.9;animation-delay:-52s}#puerta .lejos.baja{top:58%;width:190px;opacity:.7;animation-duration:130s;animation-delay:-20s}
+#puerta .dentro-puerta{position:absolute;inset:0 0 120px;overflow:auto;overscroll-behavior:contain;display:grid}
+#puerta .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(16px,4vw,56px);padding-block:20px}
+#puerta form{display:grid;gap:18px;max-width:470px;justify-self:end;width:100%;position:relative;z-index:1}#puerta h1{font-size:clamp(36px,4.9vw,62px)}#puerta form>p{font-size:18px;max-width:34ch}#puerta .marca svg{width:46px;height:32px}
+#donde{display:grid;grid-template-columns:1fr 1fr;--of:#ffffffa8;--oh:#fff}#donde legend{grid-column:1/-1}#donde span{flex-direction:column;gap:0;min-height:60px;padding:8px 10px 10px;line-height:1.25;text-align:center}#donde b{font-size:17px;font-weight:600}#donde small{font-size:14px;font-weight:400}
+.campo{position:relative;display:flex;align-items:center;gap:10px;min-height:64px;padding:0 14px 0 10px;background:#fff;clip-path:var(--px);cursor:text}.campo:focus-within{box-shadow:inset 0 0 0 4px var(--tinta)}.campo img{flex:none;width:44px;height:44px;image-rendering:pixelated}.campo b{font:700 24px/1 Unbounded,sans-serif;margin-right:-8px}.campo input{flex:1;height:64px;padding:0;border:0;background:none;outline:0;font:600 20px Rubik,sans-serif}.campo input::placeholder{color:#5b6c93;font-weight:400}
+#puerta label.t{font-weight:600;margin-bottom:-10px}#dice{min-height:46px;margin-top:-8px;font-size:15px;line-height:1.45;font-weight:500;display:block}#dice.mal{color:#8f1420}
+#puerta .entrar{min-height:60px;font-size:18px}.sueltas{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:-8px}.enlace{min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.escena{position:relative;justify-self:center;height:min(108dvh,1040px);aspect-ratio:1276/1342;margin:-4dvh -90px -12dvh -60px}.escena .isla2{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.muneco{position:absolute;pointer-events:none}.escena .muneco{left:31.31%;top:20.74%;width:39.66%;height:47.54%}.sombra{position:absolute;left:51.14%;top:64.2%;width:17%;height:3.6%;translate:-50% -50%;background:radial-gradient(closest-side,#0b1f4b8c,#0b1f4b00);pointer-events:none}
+.placa{position:absolute;left:51.14%;top:36.6%;translate:-50% -100%;max-width:46%;padding:5px 12px 7px;background:#0b1f4bcc;color:#fff;font:700 clamp(12px,1.35vw,18px)/1.2 Unbounded,sans-serif;letter-spacing:-.02em;clip-path:var(--px);white-space:nowrap;transition:opacity .15s}.placa:empty{opacity:0}
+#puerta.sale{animation:subir .8s cubic-bezier(.7,0,.25,1) forwards;pointer-events:none}@keyframes subir{to{transform:translateY(-101%)}}
+@media(max-width:860px){#puerta .w{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:0;padding-block:8px 16px}.escena{order:-1;justify-self:center;height:clamp(250px,47dvh,480px);margin:-14px 0 -4.5dvh}#puerta form{justify-self:center;gap:12px}#puerta form>.marca{display:none}#puerta h1{font-size:clamp(30px,9vw,44px)}#puerta form>p{font-size:16px}#donde span{min-height:52px}.campo,.campo input{min-height:56px;height:56px}#dice{min-height:42px;font-size:14px}.placa{font-size:12px;max-width:70%}}
+@media(max-width:860px) and (max-height:640px){.escena{height:210px}#puerta form>p{display:none}}
+@media(min-width:861px) and (max-height:700px){#puerta form{gap:12px}#puerta form>.marca{display:none}#puerta h1{font-size:40px}#dice{min-height:42px}}
+</style>
+<dialog id="puerta" aria-labelledby="t-puerta" open>
+  <div class="cielo"></div>
+  <img class="lejos" src="img/nube_1.webp" width="640" height="300" alt=""><img class="lejos baja" src="img/nube_2.webp" width="640" height="300" alt="">
+  <img class="banco" src="img/banco_dia.webp" width="2400" height="420" alt="">
+  <div class="dentro-puerta"><div class="w">
+    <form id="f-puerta" novalidate>
+      <span class="marca"><svg viewBox="0 0 20 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b1f4b" d="M7 0h5v1h2v2h2v1h2v2h1v1h1v5h-1v1h-1v1H2v-1H1v-1H0V7h1V6h1V4h2V3h1V1h2z"/><path fill="#fff" d="M7 2h5v2h2v1h2v2h2v4H2V7h1V5h2V4h2z"/><path fill="#cdefff" d="M2 9h16v2H2z"/></svg>NuviaMC</span>
+      <h1 id="t-puerta">¿Quién eres?</h1>
+      <p>Pon tu nick y sale tu personaje. Lo que compres llega a esa cuenta.</p>
+      <fieldset class="op" id="donde"><legend>¿Dónde juegas?</legend><label><input type="radio" name="donde" id="donde-java" value="java" checked><span><b>Java</b><small>En ordenador</small></span></label><label><input type="radio" name="donde" id="donde-bedrock" value="bedrock"><span><b>Bedrock</b><small>Móvil o consola</small></span></label></fieldset>
+      <label class="t" for="nick" id="l-nick">Tu nick</label>
+      <div class="campo" id="campo"><img id="cara" alt=""><b id="punto" hidden>.</b><input id="nick" maxlength="16" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="dice"></div>
+      <output id="dice" for="nick"></output>
+      <button class="b sol entrar" type="submit" id="entrar">Entrar en la tienda</button>
+      <div class="sueltas"><button class="enlace" type="button" id="mirar">Solo quiero mirar</button></div>
+    </form>
+    <div class="escena" id="escena"><img class="isla2" src="img/puerta.webp" width="1276" height="1342" alt="" fetchpriority="high"><span class="sombra" id="sombra"></span><canvas class="muneco" id="muneco"></canvas><b class="placa" id="placa"></b></div>
+  </div></div>
+</dialog>
+
+<style>
+header{position:fixed;z-index:20;inset:0 0 auto;padding:30px 16px 0;pointer-events:none}
+.barra{position:relative;max-width:1240px;margin:auto;display:flex;align-items:center;gap:8px 14px;padding:10px 14px 14px 22px;clip-path:var(--px);background:#8fd3f7;pointer-events:auto;isolation:isolate}.barra::before{content:"";position:absolute;z-index:-1;inset:4px 4px 8px;background:#fff;clip-path:var(--px)}
+.marca{display:flex;align-items:center;gap:10px;font:800 19px Unbounded,sans-serif;letter-spacing:-.03em;text-decoration:none}.marca svg{flex:none;width:40px;height:28px}
+nav{position:relative;display:flex;flex:1;justify-content:center;gap:2px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 11px;text-decoration:none;font-weight:500;clip-path:var(--px)}nav a:hover{background:#e2f5ff}nav a[aria-current]{background:var(--sol);font-weight:600}.noche nav a[aria-current]{background:var(--lila)}nav a:focus-visible{outline-offset:-5px}
+#ver-nick{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;max-width:190px;font-weight:500}#ver-nick img{flex:none;width:32px;height:32px;image-rendering:pixelated}#ver-nick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--cielo)}
+#ver-carrito{padding-inline:14px;white-space:nowrap}#ver-carrito svg{width:22px;height:22px}
+#astro{position:absolute;left:0;top:0;width:50px;height:50px;margin:3px 0 0 -25px;will-change:transform}#astro svg{position:absolute;inset:0;transition:opacity .4s,transform .4s}#astro .luna,.noche #astro .rey{opacity:0;transform:translateY(14px)}.noche #astro .luna{opacity:1;transform:translateY(-6px)}
+@media(max-width:1080px){.barra{flex-wrap:wrap;padding-inline:16px 14px}.marca{flex:1}nav{order:9;flex:0 0 100%;justify-content:flex-start}html{scroll-padding-top:168px}}
+@media(max-width:440px){.barra{column-gap:6px;padding-inline:14px 12px}.marca{font-size:16px;gap:7px}.marca svg{width:30px;height:21px}#ver-nick{max-width:92px;padding:0 4px;font-size:14px}#ver-nick img:not([hidden])+span{display:none}#ver-carrito{padding-inline:9px;font-size:15px;gap:6px}nav a{padding:0 9px}}
+</style>
+<header id="cabecera">
+  <div id="astro" aria-hidden="true">
+    <svg class="rey" viewBox="0 0 22 22" shape-rendering="crispEdges"><path fill="#ff9d2e" d="M10 1h2v3h-2zM10 18h2v3h-2zM1 10h3v2H1zM18 10h3v2h-3zM3 3h2v2H3zM17 3h2v2h-2zM3 17h2v2H3zM17 17h2v2h-2zM5 5h1v1H5zM16 5h1v1h-1z"/><path fill="#ffb81f" d="M8 5h6v1h2v2h1v6h-1v2h-2v1H8v-1H6v-2H5V8h1V6h2z"/><path fill="#ffd945" d="M8 6h6v1h1v1h1v6h-1v1h-1v1H8v-1H7v-1H6V8h1V7h1z"/><path fill="#fff6c2" d="M8 8h4v2h-2v2H8z"/></svg>
+    <svg class="luna" viewBox="0 0 22 22" shape-rendering="crispEdges"><path fill="#fff" d="M8 3h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H8v-1H6v-2H4v-2H3V8h1V6h2V4h2z"/><path fill="#cdc7f7" d="M7 6h3v3H7zM13 5h2v2h-2zM12 10h3v2h-3zM6 12h2v2H6z"/></svg>
+  </div>
+  <div class="barra">
+    <a class="marca" href="#inicio"><svg viewBox="0 0 20 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#38bdf8" d="M7 0h5v1h2v2h2v1h2v2h1v1h1v5h-1v1h-1v1H2v-1H1v-1H0V7h1V6h1V4h2V3h1V1h2z"/><path fill="#fff" d="M7 2h5v2h2v1h2v2h2v4H2V7h1V5h2V4h2z"/><path fill="#cdefff" d="M2 9h16v2H2z"/></svg>NuviaMC</a>
+    <nav id="secciones" aria-label="Secciones de la tienda"><a href="#rangos">Rangos</a><a href="#mejorar">Mejorar rango</a><a href="#kits">Kits</a><a href="#recolectores">Recolectores</a><a href="#spawners">Spawners</a><a href="#llaves">Llaves</a><a href="#dinero">Dinero</a></nav>
+    <button id="ver-nick" type="button"><img alt="" hidden><span>Poner nick</span></button>
+    <button id="ver-carrito" class="b sol" type="button"><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b1f4b" d="M0 0h2v2h9v2h-1v2H9v1H3V6H2V2H0zM3 8h2v2H3zM7 8h2v2H7z"/></svg><span id="total-barra">0,00 €</span></button>
+  </div>
+</header>
+
+<style>
+#inicio{position:relative;overflow:clip;padding:clamp(150px,13vw,176px) 0 clamp(150px,17vw,270px);background:linear-gradient(#fff,#fff) 0 calc(100% + 1px)/100% max(7.6vw,84px) no-repeat,linear-gradient(#3fb4fb,#a5e0ff 62%,#d6f3ff)}
+#inicio .w{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:20px}
+#inicio .texto{display:grid;gap:18px;position:relative;z-index:1}#inicio h1{font-size:clamp(38px,5vw,60px)}#inicio .texto>p{font-size:18px;max-width:38ch}#inicio .texto>.nota{font-size:14px}#inicio .texto>.gente{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}.gente::before{content:"";width:12px;height:12px;background:#22c55e;box-shadow:inset 0 -3px #15803d}
+#inicio .isla{display:block;max-width:none}
+.lejos.dos{top:46%}.lejos{position:absolute;max-width:none;animation:pasa 90s linear infinite}@keyframes flota{to{transform:translateY(-14px)}}@keyframes pasa{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+.soy{display:flex;align-items:center;gap:12px;max-width:440px;min-height:64px;padding:8px 14px 8px 10px;background:#fff;clip-path:var(--px)}.soy img{flex:none;width:44px;height:44px;image-rendering:pixelated}.soy div{flex:1;line-height:1.25}.soy small{display:block;font-size:14px;color:var(--suave)}.soy b{display:block;font-size:18px;font-weight:600;overflow-wrap:anywhere}.soy button{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--cielo)}
+.tienda{position:relative;width:104%;margin:-24px -4% -56px 0;animation:flota 8s ease-in-out infinite alternate}.tienda .isla{width:100%;margin:0;animation:none}.tienda .muneco{left:34.19%;top:22.23%;width:25.07%;height:41.99%}.tienda .sombra{left:46.73%;top:60.7%;width:10.5%;height:3%}
+@media(max-width:1080px){#inicio{padding-top:184px}}@media(max-width:900px){#inicio{padding-bottom:150px}#inicio .w{grid-template-columns:minmax(0,1fr);gap:0}.tienda{width:min(700px,108%);margin:-26px 0 -30px -4%;justify-self:center}.lejos.uno{display:none}.lejos.dos{top:auto;bottom:170px}}
+</style>
+<main>
+<section id="inicio">
+  <img class="lejos uno" style="top:112px;left:0;width:200px;opacity:.9;animation-delay:-14s" src="img/nube_1.webp" width="640" height="300" alt="">
+  <img class="lejos uno" style="top:96px;left:0;width:150px;opacity:.75;animation-duration:140s;animation-delay:-95s" src="img/nube_2.webp" width="640" height="300" alt="">
+  <img class="lejos dos" style="left:0;width:330px;animation-duration:110s;animation-delay:-70s" src="img/nube_0.webp" width="640" height="300" alt="">
+  <div class="w">
+    <div class="texto">
+      <h1>Tienda de NuviaMC</h1>
+      <p>Rangos, kits, recolectores, spawners, llaves y dinero para Survival OP. Llena el carrito y recíbelo dentro del servidor.</p>
+      <div class="soy"><img alt=""><div><small></small><b></b></div><button type="button" data-puerta>Cambiar</button></div>
+      <p class="nota" id="nota">Vista previa: los precios son de ejemplo y no se cobra nada.</p>
+      <p class="gente" id="gente" hidden></p>
+    </div>
+<div class="tienda" id="tienda"><img class="isla" src="img/portada.webp" width="1578" height="1188" alt="Isla flotante con una tienda de toldo de rayas, cofres, monedas, una cascada, un spawner en su propio islote y un globo" fetchpriority="high"><span class="sombra" id="sombra2" hidden></span></div>
+  </div>
+  <img class="banco" src="img/banco_dia.webp" width="2400" height="420" alt="">
+</section>
+
+<style>
+#rangos{padding-top:12px}#rangos .cab{margin-bottom:0}
+#rangos .arriba{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 32px}
+.escalera{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(232px,1fr);grid-template-rows:auto 1fr;gap:0 12px;margin-top:20px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;scrollbar-width:thin}
+.rango{scroll-snap-align:center;display:grid;grid-row:span 2;grid-template-rows:subgrid}.rango .foto{position:relative;isolation:isolate;padding:0 8px;align-self:end}.rango .foto::before{content:"";position:absolute;z-index:-1;inset:auto 0 -16px;height:calc(var(--sube) + 16px);background:var(--c);clip-path:var(--px)}
+.rango .foto img{margin:auto;animation:flota 6s ease-in-out infinite alternate}.rango .info{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px 16px 18px;background:linear-gradient(#0b1f4b33,#0b1f4b33) bottom/100% 4px no-repeat,var(--c);clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+.rango h3{font-size:26px}.rango .precio{font-weight:500}.rango .precio b{display:block;font-size:31px}.rango ul{display:grid;gap:8px;align-content:start;flex:1;margin-bottom:6px;font-size:15px;line-height:1.4}.rango li{padding-left:18px;position:relative}.rango li::before{content:"";position:absolute;left:0;top:6px;width:8px;height:8px;background:var(--tinta)}.rango li.mas{padding:0;font-weight:600}.rango li.mas::before{display:none}
+@media(max-width:1000px){.escalera{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scrollbar-width:thin}.rango{scroll-snap-align:start}.rango .foto img{width:auto;max-height:290px}}
+.tabla{margin-top:clamp(36px,5vw,64px)}.tabla h3{font-size:clamp(20px,2.4vw,26px);margin-bottom:16px}.scroll{overflow-x:auto;scrollbar-width:thin}
+table{width:100%;min-width:760px;table-layout:fixed;border-collapse:separate;border-spacing:0}tr>:first-child{width:23%}th,td{padding:11px 8px;text-align:center;border-bottom:2px solid #dcf1fd}tbody th{text-align:left;font-weight:500;position:sticky;left:0;background:#fff;padding-left:0;min-width:150px}td{font:700 17px Unbounded,sans-serif;letter-spacing:-.02em;white-space:nowrap}td:nth-child(2){font-weight:400;color:var(--suave)}thead td{border:0}thead th{border:0;padding:0 4px 8px}thead span{display:block;padding:9px 6px;background:var(--c,#e9f3fa);clip-path:var(--px);font:800 15px Unbounded,sans-serif;letter-spacing:-.02em}
+.pie{margin-top:14px;font-size:15px;color:var(--suave);max-width:75ch}
+</style>
+<section id="rangos" class="band">
+  <div class="w">
+    <div class="arriba">
+      <div class="cab"><h2>Rangos</h2><p>Eliges por cuánto tiempo lo quieres. Es un pago único: cuando se acaban los días, el rango se quita solo y no se vuelve a cobrar.</p></div>
+      <fieldset class="op" id="plazos"><legend>Cuánto tiempo</legend></fieldset>
+    </div>
+    <div class="escalera" id="l-rangos" tabindex="0" role="group" aria-label="Los cinco rangos"></div>
+    <div class="tabla">
+      <h3>Los números de cada rango</h3>
+      <div class="scroll" tabindex="0" role="group" aria-label="Tabla de rangos"><table id="t-rangos"></table></div>
+      <p class="pie">Al terminar el rango conservas las casas y los warps que ya tenías, y puedes sacar lo que haya en los cofres de más. Solo dejas de poder poner cosas nuevas.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#mejorar{background:var(--violeta);color:#fff;overflow:clip}#mejorar .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px clamp(28px,5vw,72px);align-items:center}
+#mejorar .op{--of:#7159e2;--ot:#fff;--oh:#8570ec;--on:var(--sol);--ont:var(--tinta)}#mejorar form{display:grid;gap:22px}#tu-rango{padding:12px 16px 14px;background:#4632b0;clip-path:var(--px);font-weight:500}#mejorar fieldset:disabled{opacity:.55}#mejorar fieldset:disabled *,#mejorar input:disabled{cursor:default}#mejorar .cab{margin:0}
+.dias{display:grid;gap:4px}.dias b{font-size:18px}input[type=range]{appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:12px;background:linear-gradient(var(--sol),var(--sol)) 0/var(--v,50%) 100% no-repeat,#7f69ea}input[type=range]::-moz-range-track{height:12px;background:#7f69ea}input[type=range]::-moz-range-progress{height:12px;background:var(--sol)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-8px;background:#fff;border:0;box-shadow:inset 0 -4px #cbc6ff}input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:0;background:#fff;box-shadow:inset 0 -4px #cbc6ff}
+.salto{display:grid;gap:22px}.salto .islas{display:grid;grid-template:100%/minmax(0,1fr) 56px minmax(0,1.25fr);align-items:end;justify-items:center;height:clamp(250px,30vw,390px)}.salto .islas img{max-height:100%;width:auto;object-fit:contain;object-position:bottom;height:100%}.salto .islas img:first-child{height:62%}.salto .islas svg{width:56px;align-self:center}
+.ganas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 16px}.ganas li{display:grid;grid-template-rows:1fr auto;line-height:1.3;font-size:14px;color:#e4dfff}.ganas b{font-size:17px;color:#fff}.ganas s{opacity:.75;font-weight:400;text-decoration:none}
+.cobro{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}.cobro .n{font-size:clamp(34px,4.4vw,46px)}.cobro span{display:block;font-size:15px}
+@media(max-width:860px){#mejorar .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="mejorar" class="band">
+  <div class="w">
+    <form id="f-mejora">
+      <div class="cab"><h2>Mejora el rango que ya tienes</h2><p>Subes de Brisa a Nimbo, de Nimbo a Aurora o directo al que quieras, y pagas solo la diferencia por los días que te quedan.</p></div>
+      <p id="tu-rango" hidden></p>
+      <fieldset class="op" id="tengo"><legend>Ahora tengo</legend></fieldset>
+      <fieldset class="op" id="quiero"><legend>Quiero subir a</legend></fieldset>
+      <fieldset class="op" id="mi-tipo"><legend>Mi rango es</legend><label><input type="radio" name="tipo" id="tipo-dias" value="dias" checked><span>Por días</span></label><label><input type="radio" name="tipo" id="tipo-siempre" value="siempre"><span>Para siempre</span></label></fieldset>
+      <div class="dias" id="caja-dias"><label for="dias">Me quedan <b class="n" id="v-dias">18 días</b></label><input type="range" id="dias" min="1" max="90" value="18"></div>
+    </form>
+    <div class="salto"><div class="islas" id="islas"></div><ul class="ganas" id="ganas"></ul><div class="cobro"><div><b class="n" id="p-mejora"></b><span id="d-mejora"></span></div><button class="b bl" type="button" id="b-mejora">Añadir la mejora</button></div></div>
+  </div>
+</section>
+
+<style>
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:36px 24px}
+.kit{display:grid;grid-template-rows:auto 1fr auto;gap:14px}.kit .foto{position:relative;isolation:isolate}.kit .foto::before{content:"";position:absolute;z-index:-1;inset:17% 0 0;background:var(--c);clip-path:var(--px)}.kit .foto img{width:92%;margin:auto}
+.kit h3{font-size:22px;margin-bottom:10px}.kit ul{display:grid;gap:5px;font-size:15px;line-height:1.4}.kit li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px}.kit li b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.compra{display:flex;align-items:center;justify-content:space-between;gap:12px}.compra .n{font-size:24px;white-space:nowrap}
+</style>
+<section id="kits" class="band">
+  <div class="w">
+    <div class="cab"><h2>Kits especiales</h2><p>No tienen que ver con los kits de los rangos: los compra cualquiera y cada compra se entrega una vez.</p></div>
+    <div class="rejilla tira" id="l-kits" tabindex="0" role="group" aria-label="Kits especiales"></div>
+  </div>
+</section>
+
+<style>
+#recolectores{background:linear-gradient(var(--noche),var(--noche)) 0 calc(100% + 1px)/100% max(7.6vw,84px) no-repeat,linear-gradient(#ffd65c,#ffbd3a 70%,#ff9f5a);padding-bottom:max(24vw,232px);overflow:clip}
+.cuatro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px 20px}.reco{display:grid;grid-template-rows:auto 1fr auto;gap:12px}.reco h3{font-size:21px;margin-bottom:8px}.reco p{font-size:15px;line-height:1.45}.reco p b{font-weight:600}.reco img{margin:0 auto -14px}
+</style>
+<section id="recolectores" class="band">
+  <div class="w">
+    <div class="cab"><h2>Recolectores</h2><p>Lo colocas en un chunk (16 × 16 bloques) y va recogiendo todo lo que cae dentro. Sin tolvas ni raíles: lo abres y ahí está.</p></div>
+    <div class="cuatro tira" id="l-reco" tabindex="0" role="group" aria-label="Recolectores"></div>
+  </div>
+  <img class="banco" src="img/banco_noche.webp" width="2400" height="420" alt="" loading="lazy">
+</section>
+
+<style>
+#spawners,#llaves{background:var(--noche);color:#fff}#spawners{padding-top:20px}#spawners .cab,#llaves .cab{color:#fff}
+#spawners .arriba{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:24px}#spawners .cab{margin:0}#filtro{--of:#474099;--ot:#fff;--oh:#5b53b5;--on:#fff;--ont:var(--tinta)}
+#l-spawners{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:12px}
+.jaula{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 14px;align-items:center;padding:12px 14px 16px 10px;background:linear-gradient(#28226f,#28226f) bottom/100% 4px no-repeat,#443d9c;clip-path:var(--px)}.jaula h3{font-size:16px;line-height:1.2}.jaula p{font-size:14px;line-height:1.35;color:var(--lila);margin:3px 0 8px}.jaula .n{font-size:18px}.jaula .b{min-width:48px;padding-inline:0}.jaula .b svg{width:18px;height:18px}
+@media(max-width:600px){#l-spawners{grid-template-columns:1fr 1fr}.jaula{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;padding:12px 12px 16px}.jaula img{width:76%;margin:0 auto 6px}.jaula>div{display:grid;grid-template-rows:auto 1fr auto;height:100%}.jaula .n{font-size:16px}}
+</style>
+<section id="spawners" class="band">
+  <div class="w">
+    <div class="arriba"><div class="cab"><h2>Spawners</h2><p>Lo pones en tu terreno y van saliendo mobs mientras haya alguien cerca. Debajo de cada nombre tienes lo que sueltan.</p></div><fieldset class="op" id="filtro"><legend class="oculto">Qué spawners ver</legend></fieldset></div>
+    <div id="l-spawners"></div>
+  </div>
+</section>
+
+<style>
+#llaves{background:linear-gradient(#fff,#fff) 0 calc(100% + 1px)/100% max(7.6vw,84px) no-repeat,var(--noche);padding-top:20px;padding-bottom:max(22vw,236px);overflow:clip}
+.caja{display:grid;gap:14px;align-content:start}.caja img{width:88%;margin:auto}.caja h3{font-size:22px}.caja .op{--of:#474099;--ot:#fff;--oh:#5b53b5;--on:var(--c);--ont:var(--tinta);gap:6px}.caja .op label{flex:1}.caja .op span{padding-inline:6px}
+.toca{margin-top:36px;padding:clamp(20px,3vw,36px);background:linear-gradient(#1f1a5c,#1f1a5c) bottom/100% 4px no-repeat,#443d9c;clip-path:var(--px)}.toca .arriba{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;margin-bottom:20px}.toca h3{font-size:clamp(20px,2.4vw,26px)}.toca .op{--of:#5a52b4;--ot:#fff;--oh:#6d64cc;--on:#fff;--ont:var(--tinta)}
+#premios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 40px}#premios li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px;line-height:1.35}#premios b{font-variant-numeric:tabular-nums;font-weight:600}#premios i{grid-column:1/-1;height:8px;background:#2d2779}#premios i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c)}
+</style>
+<section id="llaves" class="band">
+  <div class="w">
+    <div class="cab"><h2>Llaves</h2><p>Cada llave abre una vez su caja en el spawn. Debajo tienes todo lo que puede tocar y con qué probabilidad.</p></div>
+    <div class="cuatro tira" id="l-llaves" tabindex="0" role="group" aria-label="Llaves"></div>
+    <div class="toca"><div class="arriba"><h3>Qué puede tocar</h3><fieldset class="op" id="que-caja"><legend class="oculto">Caja</legend></fieldset></div><ul id="premios"></ul></div>
+  </div>
+  <img class="banco" style="scale:-1 1" src="img/banco_dia.webp" width="2400" height="420" alt="" loading="lazy">
+</section>
+
+<style>
+#dinero{background:linear-gradient(#fff,#fff) 0 calc(100% + 1px)/100% max(7.6vw,84px) no-repeat,linear-gradient(#fff,#b4e6ff 22%,#5cc4fc);padding-top:12px;padding-bottom:max(20vw,226px);overflow:clip}
+#dinero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:16px clamp(24px,5vw,72px)}#dinero .cab{margin:0}#dinero form{display:grid;gap:22px}
+#monton{width:112%;max-width:none;margin:-10px -6% -20px}#monton.nuevo{animation:cae .35s ease-out}@keyframes cae{from{transform:translateY(-14px) scale(.97)}}
+.paso{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;background:#fff;clip-path:var(--px)}.paso .n{font-size:clamp(24px,3.6vw,40px);text-align:center}.paso .b{min-width:52px;padding-inline:0}.paso .b svg{width:18px;height:18px}.b[disabled]{opacity:.35;cursor:default}
+#montos{--of:#ffffffb3}#sube{font-size:15px;min-height:24px;font-weight:500}
+@media(max-width:860px){#dinero .w{grid-template-columns:minmax(0,1fr)}#monton{order:-1;margin-block:0 -34px}#dinero .cab{order:-1}}
+</style>
+<section id="dinero" class="band">
+  <div class="w">
+    <img id="monton" src="img/dinero_4.webp" width="820" height="640" alt="" loading="lazy">
+    <form id="f-dinero">
+      <div class="cab"><h2>Dinero</h2><p>Dinero del servidor para /shop, las subastas, tus terrenos o lo que quieras. Te llega directo al saldo.</p></div>
+      <div class="paso"><button class="b" type="button" id="menos" aria-label="Menos dinero"><svg viewBox="0 0 6 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 2h6v2H0z"/></svg></button><output class="n" id="v-dinero">$1.000.000</output><button class="b" type="button" id="mas" aria-label="Más dinero"><svg viewBox="0 0 6 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h2v2h2v2H4v2H2V4H0V2h2z"/></svg></button></div>
+      <fieldset class="op" id="montos"><legend class="oculto">Cantidad de dinero</legend></fieldset>
+      <div class="cobro"><b class="n" id="p-dinero">11,99 €</b><button class="b" type="submit">Añadir al carrito</button></div>
+      <p id="sube"></p>
+    </form>
+  </div>
+  <img class="banco" src="img/banco_dia.webp" width="2400" height="420" alt="" loading="lazy">
+</section>
+
+<style>
+#ayuda{padding-top:12px}#ayuda dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 40px;margin:0}#ayuda dt{font:700 17px/1.3 Unbounded,sans-serif;letter-spacing:-.02em;margin-bottom:8px}#ayuda dd{margin:0;max-width:60ch}
+</style>
+<section id="ayuda" class="band">
+  <div class="w">
+    <div class="cab"><h2>Antes de comprar</h2></div>
+    <dl>
+      <div><dt>¿Cuándo lo recibo?</dt><dd>Al momento si estás dentro del servidor. Si no estás, te espera y te llega cuando entres.</dd></div>
+      <div><dt>¿Se renueva solo?</dt><dd>No. Todo es pago único. Si quieres seguir con el rango, lo vuelves a comprar cuando se acabe.</dd></div>
+      <div><dt>¿Puedo regalarlo?</dt><dd>Sí. Pon el nick de la otra persona antes de pagar y le llegará a su cuenta.</dd></div>
+      <div><dt>¿Hace falta comprar para jugar?</dt><dd>No. El dinero, las llaves y los spawners también se consiguen jugando.</dd></div>
+      <div><dt>Si eres menor</dt><dd>Pide permiso a tu padre, tu madre o tu tutor antes de pagar.</dd></div>
+      <div><dt>Si eres padre o madre</dt><dd>Aquí se venden objetos dentro de un juego. No hay cuotas y nada de esto es necesario para jugar.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<style>
+footer{position:relative;background:var(--cielo);padding-block:clamp(40px,5vw,64px);overflow:clip}footer .w{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 200px;gap:32px;align-items:center}footer .marca{font-size:26px;margin-bottom:14px}footer p{font-size:15px;max-width:58ch}footer p+p{margin-top:10px}footer ul{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}footer li a{display:flex;align-items:center;min-height:44px;font-weight:500}footer .globo{width:200px;margin:-20px 0;animation:flota 7s ease-in-out infinite alternate}
+@media(max-width:820px){footer .w{grid-template-columns:minmax(0,1fr) 150px}footer .w>:first-child{grid-column:1/-1}footer .globo{width:150px}}@media(max-width:520px){footer .w{grid-template-columns:minmax(0,1fr) 92px;gap:24px 12px}footer .globo{width:92px}footer ul{gap:0 10px}}
+</style>
+<footer>
+  <div class="w">
+    <div><a class="marca" href="#inicio"><svg viewBox="0 0 20 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b1f4b" d="M7 0h5v1h2v2h2v1h2v2h1v1h1v5h-1v1h-1v1H2v-1H1v-1H0V7h1V6h1V4h2V3h1V1h2z"/><path fill="#fff" d="M7 2h5v2h2v1h2v2h2v4H2V7h1V5h2V4h2z"/><path fill="#cdefff" d="M2 9h16v2H2z"/></svg>NuviaMC</a>
+      <p id="contacto" hidden></p>
+      <p>NOT AN OFFICIAL MINECRAFT SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p></div>
+    <ul><li><a href="#rangos">Rangos</a></li><li><a href="#mejorar">Mejorar rango</a></li><li><a href="#kits">Kits especiales</a></li><li><a href="#recolectores">Recolectores</a></li><li><a href="#spawners">Spawners</a></li><li><a href="#llaves">Llaves</a></li><li><a href="#dinero">Dinero</a></li><li><a href="#ayuda">Antes de comprar</a></li></ul>
+    <img class="globo" src="img/globo.webp" width="430" height="662" alt="" loading="lazy">
+  </div>
+</footer>
+
+<style>
+dialog{border:0;padding:0;color:var(--tinta);background:none}dialog::backdrop{background:#0b1f4b99}
+#carrito{position:fixed;inset:0 0 0 auto;margin:0;width:min(460px,100%);height:100dvh;max-height:none;max-width:none;background:#fff}#carrito[open]{display:grid;grid-template-rows:auto 1fr auto;animation:entra .22s ease-out}@keyframes entra{from{transform:translateX(60px)}}
+#carrito .top{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:var(--claro)}#carrito h2{font-size:24px}.x{width:44px;height:44px;display:grid;place-items:center}.x svg{width:18px;height:18px}
+#lineas{overflow-y:auto;padding:4px 20px;overscroll-behavior:contain}#lineas li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:2px solid #dcf1fd}#lineas .mini{grid-row:1/3;width:72px;height:72px;display:grid;place-items:center;background:var(--c,#cdefff);clip-path:var(--px)}#lineas .mini img{width:64px;height:64px;object-fit:contain}#lineas b{font-weight:600;line-height:1.25;display:block}#lineas small{font-size:14px;color:var(--suave);display:block}#lineas .pr{font:700 16px Unbounded,sans-serif;white-space:nowrap}
+.cant{display:flex;align-items:center;gap:2px}.cant button{width:44px;height:44px;display:grid;place-items:center}.cant button svg{width:12px;height:12px}.cant button:hover{background:#e2f5ff}.cant span{min-width:22px;text-align:center;font-weight:600}.quita{min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:3px;justify-self:end}
+#lineas .vacio{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:12px;text-align:center;padding:24px;height:100%;border:0}.vacio img{width:240px;margin-bottom:-24px}#lineas:has(.vacio){display:grid}
+#carrito .fin{display:grid;gap:14px;padding:16px 20px 20px;background:var(--claro)}#carrito .soy{max-width:none}.suma{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.suma .n{font-size:30px}#carrito .fin small{font-size:14px}
+#listo,#cuenta{margin:auto;width:min(540px,100% - 32px);max-height:calc(100dvh - 32px);background:#fff;clip-path:var(--px)}.hoja{display:grid;gap:18px;padding:28px}.hoja h2{font-size:26px}.hoja ul{display:grid;gap:6px}#resumen li{display:flex;justify-content:space-between;gap:16px}.bs{display:flex;flex-wrap:wrap;gap:10px}.bs a{text-decoration:none}
+.camino{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.camino li{position:relative;display:grid;justify-items:center;gap:2px;line-height:1.3;font-size:14px;align-content:start}.camino svg{position:relative;width:68px;height:68px;padding:13px;background:#e2f5ff;clip-path:var(--px);margin-bottom:6px;transition:background .3s}.camino b{font-size:16px}.camino span{color:var(--suave);max-width:17ch}
+.camino li+li::before{content:"";position:absolute;top:31px;right:calc(50% + 34px);width:calc(100% - 68px);height:6px;background:repeating-linear-gradient(90deg,#b9def2 0 6px,#0000 6px 12px)}.camino .hecho svg{background:var(--sol)}.camino li.hecho+.hecho::before{background:var(--tinta)}.camino .mal svg{background:#ffc7cd}.camino .va svg{animation:late 1s ease-in-out infinite alternate}@keyframes late{to{background:#a5e0ff}}
+.asi{display:grid;gap:8px;font-size:15px}.asi>p{font-weight:600}.chat,.disc{padding:10px 14px;color:#fff;line-height:1.4;clip-path:var(--px);overflow-wrap:anywhere}.chat{background:#20262f}.chat b{font-weight:700;color:#7cc4fa}.chat i{font-style:normal;color:#7b8798}.chat em{font-style:normal;color:#38bdf8}.chat strong{font-weight:500;color:#facc15}.disc{display:flex;gap:12px;background:#313338}.disc i{flex:none;width:40px;height:40px;border-radius:50%;background:#38bdf8 url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -8 30 30" shape-rendering="crispEdges"%3E%3Cpath fill="%23fff" d="M7 2h5v2h2v1h2v2h2v4H2V7h1V5h2V4h2z"/%3E%3C/svg%3E')}.disc b{font-weight:600}.disc small{margin-left:6px;padding:1px 5px;font-size:11px;border-radius:3px;background:#5865f2;vertical-align:1px}.disc span{display:block;color:#dbdee1}.disc span b{color:#fff;font-weight:700}
+.uniones li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:2px solid #dcf1fd}.uniones svg{width:48px;height:48px}.uniones b,.uniones span{display:block;line-height:1.35}.uniones span{font-size:15px;color:var(--suave)}
+#cinta{position:fixed;z-index:26;inset:auto 0 0;padding:12px 16px;text-align:center;font-weight:600;background:var(--sol);border-top:4px solid var(--tinta)}body:has(#cinta:not([hidden])) #aviso{bottom:76px}
+#aviso{position:fixed;z-index:30;left:50%;bottom:20px;translate:-50%;display:flex;align-items:center;gap:6px 14px;max-width:calc(100% - 32px);padding:8px 10px 12px 18px;min-height:56px;background:linear-gradient(#030b22,#030b22) bottom/100% 4px no-repeat,var(--tinta);color:#fff;clip-path:var(--px);font-weight:500;transition:transform .2s,opacity .2s}#aviso:not(.si){opacity:0;transform:translateY(24px);pointer-events:none;visibility:hidden}dialog #aviso{top:84px;bottom:auto}#aviso button{min-height:44px;padding:0 10px;font-weight:600;color:var(--sol);white-space:nowrap}
+.vuela{position:fixed;z-index:25;pointer-events:none;object-fit:contain}
+</style>
+<dialog id="carrito" aria-labelledby="t-carrito">
+  <div class="top"><h2 id="t-carrito">Tu carrito</h2><button class="x" type="button" data-cierra aria-label="Cerrar el carrito"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h2v1h1v1h1v1h1V2h1V1h1V0h2v2H8v1H7v1H6v1h1v1h1v1h1v2H7V8H6V7H5V6H4v1H3v1H2v1H0V7h1V6h1V5h1V4H2V3H1V2H0z"/></svg></button></div>
+  <ul id="lineas"></ul>
+  <div class="fin">
+    <div class="soy"><img alt=""><div><small></small><b></b></div><button type="button" data-puerta>Cambiar</button></div>
+    <div class="suma"><span>Total</span><b class="n" id="total">0,00 €</b></div>
+    <button class="b sol" type="button" id="pagar">Ir a pagar</button>
+  </div>
+</dialog>
+<dialog id="listo" aria-labelledby="t-listo"><div class="hoja">
+  <h2 id="t-listo"></h2>
+  <ol class="camino" id="camino"><li><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b1f4b" d="M1 1h10v2h1v3h-1v5H1V6H0V3h1z"/><path fill="#38bdf8" d="M2 2h2v4H2zM6 2h2v4H6zM10 3h1v3h-1z"/><path fill="#fff" d="M1 3h1v3H1zM4 2h2v4H4zM8 2h2v4H8zM2 7h3v3H2zM6 7h4v2H6z"/></svg><b>Tienda</b><span></span></li><li><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b1f4b" d="M0 0h12v12H0z"/><path fill="#69c95c" d="M1 1h10v3H1z"/><path fill="#a9744a" d="M1 4h10v7H1z"/><path fill="#4fa845" d="M2 4h2v1H2zM6 4h1v1H6zM9 4h1v2H9z"/><path fill="#8a5a3b" d="M2 7h2v1H2zM6 6h1v2H6zM8 9h2v1H8zM4 9h1v1H4z"/></svg><b>Servidor</b><span></span></li><li><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b1f4b" d="M1 1h10v1h1v6h-1v1H7v1H6v1H5v1H3V9H1V8H0V2h1z"/><path fill="#8b9bff" d="M1 2h10v6H6v1H5v1H4V8H1z"/><path fill="#fff" d="M3 4h2v2H3zM7 4h2v2H7z"/></svg><b>Discord</b><span></span></li></ol>
+  <ul id="resumen"></ul>
+  <div class="asi" id="asi"><p>Así se anuncia</p><div class="chat" id="asi-chat"></div><div class="disc" id="asi-disc"><i aria-hidden="true"></i><div><b>NuviaMC</b><small>APP</small><span></span></div></div></div>
+  <p id="n-listo"></p>
+  <div class="bs"><button class="b sol" type="button" data-cierra>Seguir mirando</button><button class="b" type="button" id="vaciar">Vaciar el carrito</button></div>
+</div></dialog>
+<dialog id="cuenta" aria-labelledby="t-cuenta"><div class="hoja">
+  <h2 id="t-cuenta">Tu cuenta</h2>
+  <div class="soy"><img alt=""><div><small></small><b></b></div><button type="button" data-puerta>Cambiar</button></div>
+  <ul class="uniones"><li><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b1f4b" d="M0 0h12v12H0z"/><path fill="#69c95c" d="M1 1h10v3H1z"/><path fill="#a9744a" d="M1 4h10v7H1z"/><path fill="#4fa845" d="M2 4h2v1H2zM6 4h1v1H6zM9 4h1v2H9z"/><path fill="#8a5a3b" d="M2 7h2v1H2zM6 6h1v2H6zM8 9h2v1H8zM4 9h1v1H4z"/></svg><div><b>Servidor</b><span id="u-servidor"></span></div></li><li><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b1f4b" d="M1 1h10v1h1v6h-1v1H7v1H6v1H5v1H3V9H1V8H0V2h1z"/><path fill="#8b9bff" d="M1 2h10v6H6v1H5v1H4V8H1z"/><path fill="#fff" d="M3 4h2v2H3zM7 4h2v2H7z"/></svg><div><b>Discord</b><span id="u-discord"></span></div><button class="b" type="button" id="unir" hidden>Unir</button></li></ul>
+  <p id="n-cuenta"></p>
+  <div class="bs"><button class="b sol" type="button" data-cierra>Cerrar</button><a class="b" id="ir-discord" hidden>Abrir nuestro Discord</a></div>
+</div></dialog>
+<div id="cinta" hidden></div>
+<div id="aviso" role="status"><span></span><button type="button"></button></div>
+
+<script src="js/personaje.js"></script>
+<script src="js/cuenta.js"></script>
+<script>
+{
+/* ── Lo que se vende. Las ventajas y los premios salen de los plugins de NuviaMC. Los precios son de ejemplo: cuando la tienda está unida al servidor, manda su precios.yml. ── */
+const PLAZOS = [['30 días', 'por 30 días'], ['90 días', 'por 90 días'], ['Para siempre', 'para siempre']];
+const RANGOS = [
+  {id: 'brisa', n: 'Brisa', c: '#b4dcff', p: [2.99, 7.99, 11.99], l: ['Kit de diamante cada 3 días', '$10.000 y 1 llave Común cada semana', '$35.000, 1 llave Rara y 1 netherita cada mes', '/workbench, /enderchest, /hat, /near y /nick', 'Colores en el chat']},
+  {id: 'nimbo', n: 'Nimbo', c: '#79b2ff', p: [4.99, 12.99, 19.99], l: ['Kit de diamante con Reparación cada 4 días', '$13.000 y 2 llaves Comunes cada semana', '$45.000, 2 llaves Raras y 2 netheritas cada mes', '/feed, /ext, /condense, /nightvision y /grindstone', '/back al morir', 'Color en el nick y en los privados']},
+  {id: 'aurora', n: 'Aurora', c: '#8cf0c8', p: [7.99, 20.99, 31.99], l: ['Kit con espada y pico de netherita cada 5 días', '$17.000 y 1 llave Rara cada semana', '$55.000, 3 llaves Raras y 3 netheritas cada mes', '/heal, /anvil, /repair e /itemname', 'Herrería, cortapiedras, telar y cartografía sin moverte', 'Entras aunque el servidor esté lleno']},
+  {id: 'celeste', n: 'Celeste', c: '#ffd34f', p: [11.99, 30.99, 47.99], l: ['Kit de netherita completo cada 6 días', '$22.000, 1 llave Rara y 1 Común cada semana', '$67.000, 1 llave Épica y 4 netheritas cada mes', '/fly, /speed y /repair de todo el inventario', '/ptime, /pweather, /skull y /itemlore', 'Viajas al instante']},
+  {id: 'zenit', n: 'Zenit', c: '#c3a9ff', p: [16.99, 43.99, 67.99], l: ['Kit de netherita con encantamientos fuera de lo normal cada 7 días', '$28.000 y 2 llaves Raras cada semana', '$78.000, 2 llaves Épicas y 6 netheritas cada mes', 'Volar en el spawn, /rest y /pay a todos', 'Degradados en el chat y en el nick', 'Tus terrenos no caducan y viajas sin esperas']}];
+const NUMEROS = [['Casas', 3, 5, 7, 10, 14, 20], ['Terrenos protegidos', 3, 5, 7, 10, 14, 20], ['Warps propios', 1, 2, 3, 4, 6, 8], ['Cofres privados', 1, 2, 3, 4, 6, 9], ['Anuncios en subastas', 5, 10, 15, 20, 30, 40], ['Días de cada anuncio', 2, 3, 4, 5, 6, 7], ['Contratos abiertos', 3, 5, 7, 10, 14, 20], ['Miembros de tu clan', 15, 20, 25, 30, 35, 40], ['Rebaja en /shop', '0 %', '3 %', '5 %', '8 %', '11 %', '15 %'], ['Más al vender', '0 %', '10 %', '20 %', '30 %', '40 %', '50 %'], ['Más en el premio diario', '0 %', '20 %', '40 %', '60 %', '80 %', '100 %'], ['Espera al viajar', '3 s', '2 s', '1 s', '1 s', '0 s', '0 s']];
+const KITS = [
+  {id: 'minero', n: 'Minero', c: '#bfe6ff', p: 7.99, l: [[1, 'pico de diamante con Eficiencia 8, Fortuna 3 y Reparación'], [1, 'pico de diamante con Eficiencia 8 y Toque de seda'], [1, 'faro'], [16, 'manzanas doradas'], [64, 'botellas de experiencia'], [192, 'antorchas']]},
+  {id: 'constructor', n: 'Constructor', c: '#ffd3bd', p: 6.99, l: [['1.728', 'tablones de roble'], ['1.728', 'ladrillos de piedra'], ['1.728', 'cristales'], ['1.728', 'bloques de hormigón blanco'], [4, 'cajas de shulker, una por material'], [64, 'faroles']]},
+  {id: 'granjero', n: 'Granjero', c: '#ffe79c', p: 6.99, l: [[1, 'spawner de vaca'], [1, 'spawner de gallina'], [256, 'harinas de hueso'], [192, 'semillas, zanahorias y patatas'], [1, 'azada de netherita con Eficiencia 5'], [8, 'cubos de agua']]},
+  {id: 'guerrero', n: 'Guerrero', c: '#ffc7cd', p: 8.99, l: [[1, 'armadura de diamante con Protección 4 y Reparación'], [1, 'espada de diamante con Filo 6 y Botín 3'], [1, 'escudo'], [3, 'tótems de la inmortalidad'], [16, 'manzanas doradas'], [32, 'perlas de ender']]},
+  {id: 'explorador', n: 'Explorador', c: '#bdf0d2', p: 9.99, l: [[1, 'élitros con Irrompibilidad 4 y Reparación'], [192, 'cohetes'], [32, 'perlas de ender'], [64, 'zanahorias doradas'], [1, 'cofre de ender'], [4, 'cajas de shulker vacías']]},
+  {id: 'redstone', n: 'Redstone', c: '#d9d3ff', p: 5.99, l: [[512, 'polvos de redstone'], [64, 'tolvas'], [128, 'pistones, la mitad pegajosos'], [128, 'repetidores y comparadores'], [64, 'observadores'], [64, 'bloques de slime']]}];
+const RECO = [
+  {id: 'cultivos', n: 'De cultivos', p: 4.99, d: 'Trigo, zanahoria, patata, remolacha, caña, cactus, bambú, calabaza y sandía.', g: 'Guarda 10.000 objetos'},
+  {id: 'mobs', n: 'De mobs', p: 6.99, d: 'Todo lo que sueltan los mobs del chunk, con su experiencia.', g: 'Guarda 10.000 objetos'},
+  {id: 'total', n: 'Total', p: 11.99, d: 'Todo lo que caiga en el chunk, menos lo que tira un jugador o suelta al morir.', g: 'Guarda 25.000 objetos'},
+  {id: 'venta', n: 'Total con venta', p: 19.99, d: 'Como el Total, y además lo vende solo mientras juegas, al precio de /sell y con el extra de tu rango. Lo encantado o con nombre no lo vende.', g: 'Guarda 25.000 objetos'}];
+const SPAWNERS = [['gallina', 'Gallina', 'Plumas, pollo y huevos', 1.99, 'a'], ['cerdo', 'Cerdo', 'Chuletas', 1.99, 'a'], ['oveja', 'Oveja', 'Lana y cordero', 1.99, 'a'], ['vaca', 'Vaca', 'Cuero y ternera', 2.99, 'a'], ['zombi', 'Zombi', 'Carne podrida', 1.99, 'm'], ['esqueleto', 'Esqueleto', 'Huesos y flechas', 2.49, 'm'], ['arana', 'Araña', 'Hilo y ojos', 1.99, 'm'], ['cueva', 'Araña de cueva', 'Hilo y ojos', 2.49, 'm'], ['creeper', 'Creeper', 'Pólvora', 3.49, 'm'], ['slime', 'Slime', 'Bolas de slime', 4.49, 'm'], ['bruja', 'Bruja', 'Redstone y polvo de luminita', 5.99, 'm'], ['enderman', 'Enderman', 'Perlas de ender', 6.99, 'm'], ['magma', 'Cubo de magma', 'Crema de magma', 5.49, 'n'], ['piglin', 'Piglin zombificado', 'Pepitas de oro', 5.99, 'n'], ['blaze', 'Blaze', 'Varas de blaze', 6.99, 'n'], ['golem', 'Gólem de hierro', 'Hierro y amapolas', 19.99, 'a']];
+const LLAVES = [
+  {id: 'comun', n: 'Común', c: '#dbe6ff', p: {1: .49, 5: 1.99, 10: 3.49}, l: [['$3.500', 22], ['$5.000', 16], ['300 de experiencia', 10], ['32 hierros y 32 oros', 9], ['$12.000', 8], ['32 botellas de experiencia', 8], ['10 diamantes', 8], ['6 manzanas doradas', 7], ['1 llave Rara', 4], ['Pico de diamante, Eficiencia 6', 3], ['$30.000', 3], ['1 netherita', 2]]},
+  {id: 'rara', n: 'Rara', c: '#6fd0ff', p: {1: .99, 5: 4.49, 10: 7.99}, l: [['$15.000', 20], ['$25.000', 14], ['32 diamantes', 10], ['1.000 de experiencia', 8], ['16 manzanas doradas', 8], ['$50.000', 7], ['64 botellas de experiencia', 7], ['2 manzanas doradas encantadas', 5], ['3 netheritas', 5], ['3 llaves Comunes', 4], ['Pico de diamante, Eficiencia 8', 4], ['Espada de diamante, Filo 6', 3], ['1 llave Épica', 3], ['$150.000', 2]]},
+  {id: 'epica', n: 'Épica', c: '#cda6ff', p: {1: 2.49, 5: 10.99, 10: 19.99}, l: [['$50.000', 20], ['$90.000', 14], ['24 bloques de diamante', 10], ['5 netheritas', 9], ['10 manzanas doradas encantadas', 8], ['$180.000', 7], ['4.000 de experiencia', 7], ['4 llaves Raras', 6], ['Pico de netherita, Eficiencia 9', 5], ['Espada de netherita', 4], ['Élitros', 4], ['1 llave Legendaria', 3], ['$400.000', 3]]},
+  {id: 'legendaria', n: 'Legendaria', c: '#ffc53d', p: {1: 4.99, 5: 21.99, 10: 39.99}, l: [['$200.000', 20], ['$350.000', 14], ['2 bloques de netherita', 9], ['32 manzanas doradas encantadas', 8], ['$750.000', 6], ['4 llaves Épicas', 6], ['Armadura de netherita completa', 6], ['Pico de netherita, Eficiencia 10', 6], ['Espada de netherita, Filo 7', 6], ['12.000 de experiencia', 5], ['2 faros', 5], ['Élitros', 5], ['$1.500.000', 4]]}];
+const DINERO = [[100000, 1.99], [250000, 3.99], [500000, 6.99], [1000000, 11.99], [2500000, 24.99]];
+const TAM = {brisa: [520, 450], nimbo: [490, 622], aurora: [650, 620], celeste: [582, 950], zenit: [638, 1162]};
+
+/* ── Utilidades ── */
+const $ = q => document.querySelector(q), puntos = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+let simbolo = '€', minimo = 1; const eur = n => n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/g, '.') + '\u00a0' + simbolo, plata = n => '$' + puntos(n);
+const quieto = matchMedia('(prefers-reduced-motion:reduce)');
+const MAS = '<svg viewBox="0 0 6 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h2v2h2v2H4v2H2V4H0V2h2z"/></svg>', MENOS = '<svg viewBox="0 0 6 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 2h6v2H0z"/></svg>';
+const radios = (nombre, lista, marcado, id = nombre) => lista.map(([v, t]) => `<label><input type="radio" name="${nombre}" id="${id}-${v}" value="${v}"${v == marcado ? ' checked' : ''}><span>${t}</span></label>`).join('');
+const foto = (f, w, h, alt = '') => `<img src="img/${f}.webp" width="${w}" height="${h}" alt="${alt}" loading="lazy">`;
+
+/* ── Estado: quién compra, carrito y lo elegido en cada sección ── */
+const S = {yo: null, dentro: false, c: [], plazo: 0, de: 0, a: 1, tipo: 'dias', dias: 18, filtro: 't', caja: 'comun', packs: {comun: 5, rara: 5, epica: 1, legendaria: 1}, dinero: 3};
+const guardar = () => { try { localStorage.setItem('nuviamc-tienda', JSON.stringify(S)); } catch {} };
+/* Diferencia entre dos rangos: con días, la parte que queda; el precio de 30 y el de 90 días marcan la escala. */
+const diferencia = (de, a, dias) => {
+  const A = RANGOS[de].p, B = RANGOS[a].p; if (!dias) return A[2] && B[2] ? Math.max(minimo, B[2] - A[2]) : 0; if (!A[0] || !B[0]) return 0;
+  const d30 = B[0] - A[0], d90 = A[1] && B[1] ? B[1] - A[1] : d30 * 3; return Math.max(minimo, Math.round((dias <= 30 ? d30 * dias / 30 : d30 + (d90 - d30) * (dias - 30) / 60) * 100) / 100);
+};
+/* Todo lo del carrito sale de su clave, así un carrito guardado siempre lleva el precio de hoy. */
+const info = clave => { const i = ficha(clave); return i && i.p > 0 ? i : null; };
+const ficha = clave => {
+  const [t, x, y, z] = String(clave).split(':'), en = (l, v) => l.find(o => o.id === v);
+  if (t === 'rango') { const r = en(RANGOS, x), k = +y; return r && PLAZOS[k] && {n: 'Rango ' + r.n, d: PLAZOS[k][0], p: r.p[k], i: 'rango_' + r.id, c: r.c, uno: 1}; }
+  if (t === 'mejora') { const de = RANGOS[+x], a = RANGOS[+y], q = +z; return de && a && +y > +x && q >= 0 && q <= 3650 && {n: `Mejora de ${de.n} a ${a.n}`, d: q ? `Por los ${q} días que quedan`.replace('los 1 días que quedan', 'el día que queda') : 'Para siempre', p: diferencia(+x, +y, q), i: 'rango_' + a.id, c: a.c, uno: 1}; }
+  if (t === 'kit') { const k = en(KITS, x); return k && {n: 'Kit ' + k.n, d: 'Se entrega una vez', p: k.p, i: 'kit_' + x, c: k.c}; }
+  if (t === 'reco') { const k = en(RECO, x); return k && {n: 'Recolector ' + k.n.replace('De', 'de').replace('Total', 'total'), d: 'Un chunk', p: k.p, i: 'recolector_' + x, c: '#ffd65c'}; }
+  if (t === 'spawner') { const k = SPAWNERS.find(o => o[0] === x); return k && {n: 'Spawner de ' + k[1].toLowerCase(), d: k[2], p: k[3], i: 'spawner_' + x, c: '#443d9c'}; }
+  if (t === 'llave') { const k = en(LLAVES, x); return k && k.p[y] && {n: y === '1' ? `1 llave ${k.n}` : `${y} llaves ${k.n.replace(/([aeiou])$/, '$1s').replace(/n$/, 'nes').replace('ú', 'u')}`, d: 'Para la caja del spawn', p: k.p[y], i: 'llave_' + x, c: '#443d9c'}; }
+  if (t === 'dinero') { const i = DINERO.findIndex(o => o[0] === +x); return i >= 0 && {n: plata(+x), d: 'Dinero del servidor', p: DINERO[i][1], i: 'dinero_' + (i + 1), c: '#8fd8ff'}; }
+};
+/* Cómo se llama cada cosa del carrito en el servidor. */
+const enServidor = k => { const [t, x, y] = k.split(':'); return t === 'rango' ? `rango:${x}:${['30', '90', 'siempre'][y]}` : t === 'mejora' ? 'mejora:' + RANGOS[y].id : t === 'reco' ? 'recolector:' + x : k; };
+const total = () => S.c.reduce((s, l) => s + Math.round(info(l.k).p * 100) * l.q, 0) / 100;
+
+/* ── Rangos ── */
+$('#plazos').insertAdjacentHTML('beforeend', radios('plazo', PLAZOS.map((p, i) => [i, p[0]]), 0));
+const pintaRangos = () => $('#l-rangos').innerHTML = RANGOS.map((r, i) => !r.p.some(Boolean) ? '' : `<article class="rango" style="--c:${r.c};--sube:${96 + i * 34}px"><div class="foto">${foto('rango_' + r.id, ...TAM[r.id], `Isla del rango ${r.n}`)}</div><div class="info"><h3>${r.n}</h3><p class="precio"><b class="n" data-p="${i}"></b><span data-pz></span></p><ul>${i ? `<li class="mas">Lo de ${RANGOS[i - 1].n}, y además:</li>` : ''}${r.l.map(t => `<li>${t}</li>`).join('')}</ul><button class="b" type="button" data-rango="${r.id}">Añadir ${r.n}</button></div></article>`).join('');
+$('#t-rangos').innerHTML = `<thead><tr><td></td><th scope="col"><span>Sin rango</span></th>${RANGOS.map(r => `<th scope="col"><span style="--c:${r.c}">${r.n}</span></th>`).join('')}</tr></thead><tbody>${NUMEROS.map(([t, ...v]) => `<tr><th scope="row">${t}</th>${v.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody>`;
+const pintaPlazo = () => { document.querySelectorAll('[data-p]').forEach(e => { const p = RANGOS[e.dataset.p].p[S.plazo], b = e.closest('article').querySelector('button'); e.textContent = p ? eur(p) : '—'; b.disabled = !p; }); document.querySelectorAll('[data-pz]').forEach(e => e.textContent = PLAZOS[S.plazo][1]); $('#plazo-' + S.plazo).checked = true; };
+
+/* ── Mejorar rango ── */
+const FLECHA = '<svg viewBox="0 0 14 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffd02e" d="M0 7h3V5h3V3h3V0h5v5h-2V3h-1v2H8v2H5v2H0z"/></svg>';
+const pintaPrecio = () => {
+  const q = S.tipo === 'dias' ? S.dias : 0, clave = `mejora:${S.de}:${S.a}:${q}`, d = $('#dias');
+  $('#tipo-' + S.tipo).checked = true; $('#caja-dias').hidden = !q; d.max = Math.max(90, S.dias); d.value = S.dias; d.style.setProperty('--v', (S.dias - 1) / (d.max - 1) * 100 + '%'); $('#v-dias').textContent = S.dias === 1 ? '1 día' : S.dias + ' días';
+  const i = info(clave), b = $('#b-mejora'); b.disabled = !i || tengo.no; b.textContent = tengo.no || 'Añadir la mejora'; $('#p-mejora').textContent = i ? eur(i.p) : '—'; $('#d-mejora').textContent = `De ${RANGOS[S.de].n} a ${RANGOS[S.a].n}, ${q ? (q === 1 ? '1 día' : q + ' días') : 'para siempre'}`; $('#b-mejora').dataset.k = clave;
+};
+const tengo = {no: ''}; // Lo que el servidor sabe del rango de quien compra
+const pintaMejora = () => {
+  const u = Cuenta.unida, n = S.yo?.n, r = quien?.rango, i = r ? RANGOS.findIndex(x => x.id === r.id) : -1, alto = i === RANGOS.length - 1, sabe = !!u && i >= 0;
+  if (sabe) { S.de = Math.min(i, RANGOS.length - 2); S.tipo = r.dias ? 'dias' : 'siempre'; if (r.dias) S.dias = r.dias; }
+  tengo.no = !u ? '' : !n ? 'Pon antes tu nick' : alto ? 'Ya tienes el más alto' : sabe ? '' : 'Antes necesitas un rango'; const t = $('#tu-rango'); t.hidden = !u;
+  t.textContent = !u ? '' : !n ? 'Pon tu nick y saldrá aquí el rango que tienes.' : alto ? `${n} ya tiene ${RANGOS[i].n}, el rango más alto.` : sabe ? `${n} tiene ${RANGOS[i].n}${r.dias ? ` y le ${r.dias === 1 ? 'queda 1 día' : `quedan ${r.dias} días`}` : ' para siempre'}. El precio ya está calculado.` : `${n} no tiene ningún rango todavía. Elige uno arriba; aquí puedes ver cuánto cuesta subir después.`;
+  for (const f of [$('#tengo'), $('#mi-tipo'), $('#dias')]) f.disabled = sabe;
+  if (S.a <= S.de) S.a = S.de + 1; const de = RANGOS[S.de], a = RANGOS[S.a];
+  $('#tengo').innerHTML = '<legend>Ahora tengo</legend>' + radios('tengo', RANGOS.slice(0, -1).map((r, i) => [i, r.n]), S.de);
+  $('#quiero').innerHTML = '<legend>Quiero subir a</legend>' + radios('quiero', RANGOS.map((r, i) => [i, r.n]).slice(S.de + 1), S.a);
+  $('#islas').innerHTML = foto('rango_' + de.id, ...TAM[de.id], de.n) + FLECHA + foto('rango_' + a.id, ...TAM[a.id], a.n);
+  $('#ganas').innerHTML = NUMEROS.filter(f => f[S.de + 2] !== f[S.a + 2]).map(f => `<li>${f[0]}<b class="n"><s>${f[S.de + 2]} a</s> ${f[S.a + 2]}</b></li>`).join('');
+  pintaPrecio();
+};
+
+/* ── Kits, recolectores, spawners y llaves ── */
+const compra = (p, k, t = 'Añadir', n = '') => `<div class="compra"><b class="n">${eur(p)}</b><button class="b" type="button" data-k="${k}">${t}<span class="oculto"> ${n}</span></button></div>`;
+const pintaKits = () => $('#l-kits').innerHTML = KITS.filter(k => k.p).map(k => `<article class="kit" style="--c:${k.c}"><div class="foto">${foto('kit_' + k.id, 560, 480)}</div><div><h3>${k.n}</h3><ul>${k.l.map(([q, t]) => `<li><b>${q}</b>${t}</li>`).join('')}</ul></div>${compra(k.p, 'kit:' + k.id, 'Añadir', 'el kit ' + k.n)}</article>`).join('');
+const pintaReco = () => $('#l-reco').innerHTML = RECO.filter(k => k.p).map(k => `<article class="reco">${foto('recolector_' + k.id, 620, 560)}<div><h3>${k.n}</h3><p>${k.d} <b>${k.g}.</b></p></div>${compra(k.p, 'reco:' + k.id, 'Añadir', 'el r' + info('reco:' + k.id).n.slice(1))}</article>`).join('');
+$('#filtro').insertAdjacentHTML('beforeend', radios('filtro', [['t', 'Todos'], ['a', 'De granja'], ['m', 'Monstruos'], ['n', 'Del Nether']], 't'));
+const pintaSpawners = () => { $('#filtro-' + S.filtro).checked = true; $('#l-spawners').innerHTML = SPAWNERS.filter(s => s[3] && (S.filtro === 't' || s[4] === S.filtro)).map(([id, n, d, p]) => `<article class="jaula">${foto('spawner_' + id, 380, 440)}<div><h3>${n}</h3><p>${d}</p><div class="compra"><b class="n">${eur(p)}</b><button class="b bl" type="button" data-k="spawner:${id}" aria-label="Añadir el spawner de ${n.toLowerCase()}">${MAS}</button></div></div></article>`).join(''); };
+const pintaLlaves = () => $('#l-llaves').innerHTML = LLAVES.filter(k => Object.values(k.p).some(Boolean)).map(k => `<article class="caja" style="--c:${k.c}">${foto('llave_' + k.id, 560, 480)}<h3>${k.n}</h3><fieldset class="op"><legend class="oculto">Cuántas llaves</legend>${radios('pack-' + k.id, [1, 5, 10].map(q => [q, '×' + q]), S.packs[k.id])}</fieldset><div class="compra"><b class="n" id="p-${k.id}"></b><button class="b bl" type="button" id="b-${k.id}">Añadir<span class="oculto"> la llave ${k.n}</span></button></div></article>`).join('');
+const pintaPack = id => { const q = S.packs[id], p = LLAVES.find(k => k.id === id).p[q], b = $('#b-' + id); if (!b) return; $(`#pack-${id}-${q}`).checked = true; $('#p-' + id).textContent = p ? eur(p) : '—'; b.dataset.k = `llave:${id}:${q}`; b.disabled = !p; };
+$('#que-caja').insertAdjacentHTML('beforeend', radios('caja', LLAVES.map(k => [k.id, k.n]), 'comun'));
+const pintaPremios = () => { const k = LLAVES.find(o => o.id === S.caja); $('#caja-' + S.caja).checked = true; $('#premios').style.setProperty('--c', k.c); $('#premios').innerHTML = k.l.map(([t, q]) => `<li>${t}<b>${q} %</b><i style="--w:${q / 22 * 100}%"></i></li>`).join(''); };
+
+/* ── Dinero ── */
+const pintaMontos = () => { S.dinero = Math.min(S.dinero, Math.max(0, DINERO.length - 1)); $('#montos').innerHTML = '<legend class="oculto">Cantidad de dinero</legend>' + radios('monto', DINERO.map((d, i) => [i, plata(d[0])]), S.dinero); };
+const pintaDinero = () => {
+  if (!DINERO.length) return; const [n, p] = DINERO[S.dinero], s = DINERO[S.dinero + 1], im = $('#monton'), f = `img/dinero_${S.dinero + 1}.webp`;
+  if (im.getAttribute('src') !== f) { im.src = f; im.classList.remove('nuevo'); void im.offsetWidth; im.classList.add('nuevo'); }
+  im.alt = 'Montón de monedas de ' + plata(n); $('#monto-' + S.dinero).checked = true; $('#v-dinero').textContent = plata(n); $('#p-dinero').textContent = eur(p); $('#menos').disabled = !S.dinero; $('#mas').disabled = !s;
+  $('#sube').textContent = s ? `Por ${eur(s[1] - p)} más te llevas ${plata(s[0])}.` : 'Es la cantidad más grande.';
+};
+
+/* ── Carrito ── */
+const pintaCarrito = () => {
+  const t = total(), n = S.c.reduce((s, l) => s + l.q, 0); $('#total').textContent = $('#total-barra').textContent = eur(t); $('#ver-carrito').ariaLabel = n ? `Ver el carrito: ${n} ${n === 1 ? 'artículo' : 'artículos'}, ${eur(t)}` : 'Ver el carrito, está vacío'; $('#pagar').disabled = !n;
+  $('#lineas').innerHTML = S.c.length ? S.c.map((l, j) => { const i = info(l.k); return `<li><div class="mini" style="--c:${i.c}"><img src="img/${i.i}.webp" alt=""></div><div><b>${i.n}</b><small>${i.d}</small></div><span class="pr">${eur(i.p * l.q)}</span>${i.uno ? '<small>Uno por compra</small>' : `<div class="cant"><button type="button" data-q="${j}:-1" aria-label="Uno menos de ${i.n}">${MENOS}</button><span>${l.q}</span><button type="button" data-q="${j}:1" aria-label="Uno más de ${i.n}">${MAS}</button></div>`}<button class="quita" type="button" data-x="${j}">Quitar<span class="oculto"> ${i.n}</span></button></li>`; }).join('') : `<li class="vacio"><img src="img/dinero_1.webp" alt=""><b>Todavía no hay nada</b><button class="b" type="button" data-cierra>Ver la tienda</button></li>`;
+};
+const pintaYo = () => {
+  const y = S.yo, cara = y?.c || CARA_NUBE, v = $('#ver-nick'); v.children[0].hidden = !y; v.children[0].src = cara; v.children[1].textContent = y ? y.n : 'Poner nick'; v.ariaLabel = y ? `Compras para ${y.n}. Cambiar` : 'Poner nick';
+  document.querySelectorAll('.soy').forEach(d => { d.children[0].src = cara; d.querySelector('small').textContent = y ? 'Compras para' : 'Estás mirando'; d.querySelector('b').textContent = y ? y.n : 'Sin nick todavía'; const b = d.querySelector('button'); if (b) b.textContent = y ? 'Cambiar' : 'Poner nick'; });
+};
+let reloj, deshacer; const aviso = (t, b, f) => { const a = $('#aviso'); (document.querySelector('dialog[open]') || document.body).append(a); a.children[0].textContent = t; a.children[1].textContent = b; a.children[1].hidden = !b; deshacer = f; a.classList.add('si'); clearTimeout(reloj); reloj = setTimeout(() => a.classList.remove('si'), 4500); };
+const cambia = () => { guardar(); pintaCarrito(); };
+const vuela = b => { const de = b.closest('article') || b.closest('.w'), im = de?.querySelector('.islas img:last-of-type') || de?.querySelector('img'); if (!im || quieto.matches || !im.animate) return; const r = im.getBoundingClientRect(), d = $('#ver-carrito').getBoundingClientRect(), k = im.cloneNode(); k.className = 'vuela'; k.removeAttribute('id'); k.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0`; document.body.append(k); k.animate([{transform: 'none'}, {transform: `translate(${d.left + d.width / 2 - r.left - r.width / 2}px,${d.top + d.height / 2 - r.top - r.height / 2}px) scale(.08)`, opacity: .6}], {duration: 520, easing: 'cubic-bezier(.5,0,.8,.5)'}).onfinish = () => k.remove(); };
+const anade = (k, b) => {
+  const i = info(k); if (!i) return; if (!S.yo) { abre('Primero dinos quién eres y lo añadimos a tu carrito.', () => anade(k, b)); return; } const l = S.c.find(o => o.k === k), otro = i.uno && !l && S.c.find(o => info(o.k).uno);
+  if (i.uno) { S.c = S.c.filter(o => !info(o.k).uno); S.c.push({k, q: 1}); } else l ? l.q = Math.min(99, l.q + 1) : S.c.push({k, q: 1});
+  cambia(); vuela(b); aviso(otro ? `${i.n} en lugar de ${info(otro.k).n}` : `${i.n}, en el carrito`, 'Ver carrito', () => $('#carrito').showModal());
+};
+
+/* ── Botones y formularios ── */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
+  if (D.k) anade(D.k, b); else if (D.rango) anade(`rango:${D.rango}:${S.plazo}`, b);
+  else if ('cierra' in D) b.closest('dialog').close();
+  else if (D.q) { const [j, q] = D.q.split(':').map(Number), l = S.c[j]; if (l.q + q < 1) $(`[data-x="${j}"]`).click(); else { l.q = Math.min(99, l.q + q); cambia(); $(`[data-q="${j}:${q}"]`)?.focus(); } }
+  else if (D.x) { const j = +D.x, [l] = S.c.splice(j, 1); cambia(); aviso(`${info(l.k).n}, fuera del carrito`, 'Deshacer', () => { S.c.splice(j, 0, l); cambia(); }); $('#carrito .x').focus(); }
+  else if (b.id === 'ver-carrito') $('#carrito').showModal();
+  else if (b.id === 'ver-nick') S.yo ? cuentame() : abre(); else if ('puerta' in D) { const c = $('#carrito').open; for (const d of ['#carrito', '#cuenta']) $(d).close(); abre('', c ? () => $('#carrito').showModal() : null); }
+  else if (b.id === 'mirar') sale();
+  else if (b.id === 'menos' || b.id === 'mas') { S.dinero += b.id === 'mas' ? 1 : -1; pintaDinero(); guardar(); }
+  else if (b.id === 'vaciar') { S.c = []; cambia(); $('#listo').close(); }
+  else if (b.id === 'pagar') { if (!S.yo) { $('#carrito').close(); abre('Antes de pagar, dinos para qué cuenta es.', () => $('#carrito').showModal()); return; } paga(b); }
+  else if (b.id === 'unir') une(b);
+  else if (b.parentElement.id === 'aviso') { $('#aviso').classList.remove('si'); deshacer?.(); }
+});
+document.querySelectorAll('dialog').forEach(d => { if (d.id !== 'puerta') d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.addEventListener('close', () => document.body.append($('#aviso'))); });
+
+/* ── La puerta: lo primero es saber quién eres. Al escribir el nick sale el personaje al momento ── */
+const NUBE = Personaje.nube(), CARA_NUBE = Personaje.cara(NUBE), puerta = $('#puerta'), campo = $('#nick'), dice = $('#dice'), entrar = $('#entrar'), placa = $('#placa'), sombras = [$('#sombra'), $('#sombra2')];
+const figura = Personaje.crea($('#muneco'), {quieto: quieto.matches, salto: h => { const k = 1 - Math.min(.6, h / 20); for (const s of sombras) { s.style.scale = k; s.style.opacity = k; } }});
+const E = {n: '', r: null, turno: 0, reloj: 0, seguro: false, luego: null}, unida = Cuenta.une();
+const esBedrock = () => $('#donde-bedrock').checked, di = (t, mal) => { dice.textContent = t; dice.className = mal ? 'mal' : ''; };
+const viste = (skin, cara, salta) => { figura.pon(skin); $('#cara').src = cara; if (salta) figura.entra(); };
+const pista = () => di(esBedrock() ? 'Tu nombre de Xbox. El punto de delante lo ponemos nosotros: así te llama el servidor.' : 'Si juegas en móvil o consola, elige Bedrock.');
+const cuenta = r => {
+  if (r.existe === false) return [Cuenta.bedrock(r.nombre) ? 'No encontramos ese nombre en Bedrock. Escríbelo como sale en tu perfil de Xbox.' : 'No hay ninguna cuenta de Java con ese nick. Míralo bien, o elige Bedrock si juegas en móvil o consola.', true];
+  if (r.muestra) return [r.skin ? `Así sale una cuenta de verdad. En esta vista previa solo está cargada la de ${r.nombre}; en la web de verdad sale la de cualquiera.` : 'Vista previa: Claude no deja cargar skins de fuera, así que sale una de muestra. En la web de verdad sale la tuya.'];
+  if (r.aqui) return ['Te conocemos: ya has jugado en NuviaMC.']; if (r.aqui === false) return ['Cuenta encontrada. Aún no has entrado en NuviaMC: lo que compres te estará esperando.'];
+  if (r.existe === null) return ['Ahora no se puede comprobar tu cuenta, pero puedes entrar igual.'];
+  return [r.skin ? 'Esta es tu cuenta.' : 'Cuenta encontrada. Tu skin saldrá aquí cuando hayas entrado al servidor.'];
+};
+const mira = async () => {
+  const turno = E.turno, n = E.n; await unida; const r = await Cuenta.busca(n); if (turno !== E.turno) return r;
+  const skin = r.skin || (r.existe === false ? NUBE : Personaje.muestra(r.nombre)); E.r = {...r, viste: skin, cara: Personaje.cara(skin)}; placa.textContent = r.nombre; viste(skin, E.r.cara, r.existe !== false); di(...cuenta(r)); return E.r;
+};
+const escribe = () => {
+  if (/^\s*\./.test(campo.value)) { $('#donde-bedrock').checked = true; campo.value = campo.value.replace(/^[\s.]+/, ''); donde(); } // Un punto delante solo lo lleva Bedrock
+  const n = Cuenta.nombre(campo.value, esBedrock()); if (n === E.n) return; Object.assign(E, {n, r: null, seguro: false}); E.turno++; clearTimeout(E.reloj); entrar.textContent = 'Entrar en la tienda'; placa.textContent = n;
+  if (n && !Cuenta.vale(n)) { viste(NUBE, CARA_NUBE); di(esBedrock() ? 'Un nombre de Bedrock solo lleva letras, números y espacios.' : 'En Java un nick solo lleva letras sin tilde, números y guiones bajos.', true); return; }
+  if (n.length < 3) { viste(NUBE, CARA_NUBE); pista(); return; } di('Buscando…'); E.reloj = setTimeout(mira, 220);
+};
+const donde = () => { const b = esBedrock(); $('#punto').hidden = !b; $('#l-nick').textContent = b ? 'Tu nombre en Bedrock' : 'Tu nick'; campo.placeholder = b ? 'Como sale en Xbox' : 'Como sale en el juego'; };
+const abre = (t, luego = null) => {
+  E.luego = luego; if (puerta.open) puerta.close(); $('#escena').insertBefore($('#muneco'), placa); figura.vista(12); sombras[1].hidden = true; $('#mirar').textContent = S.dentro ? 'Volver sin cambiar' : 'Solo quiero mirar';
+  const y = S.yo; $('#donde-' + (y && Cuenta.bedrock(y.n) ? 'bedrock' : 'java')).checked = true; donde(); campo.value = y ? y.n.replace(/^\./, '') : ''; Object.assign(E, {n: y ? y.n : '', r: y ? {nombre: y.n, existe: true, viste: piel, cara: y.c} : null, seguro: false}); E.turno++;
+  placa.textContent = E.n; viste(piel, y ? y.c : CARA_NUBE); entrar.textContent = y && !S.dentro ? 'Seguir como ' + y.n : 'Entrar en la tienda'; t ? di(t) : y ? di('') : pista(); puerta.showModal(); figura.anda(); if (y) figura.entra();
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) { campo.focus(); campo.select(); } else (y ? entrar : $('#t-puerta')).focus?.();
+};
+const sale = () => {
+  if (!puerta.open || puerta.classList.contains('sale')) return; const luego = S.yo ? E.luego : null; E.luego = null; E.turno++; clearTimeout(E.reloj); S.dentro = true; try { sessionStorage.setItem('nuviamc-dentro', '1'); } catch {} guardar(); pintaYo();
+  const fin = () => { puerta.classList.remove('sale'); puerta.close(); $('#tienda').append($('#muneco')); figura.vista(15); figura.pon(piel); sombras[1].hidden = false; figura.saluda(); luego?.(); };
+  if (quieto.matches || !puerta.animate) fin(); else { puerta.classList.add('sale'); puerta.addEventListener('animationend', fin, {once: true}); }
+};
+let piel = NUBE; // La skin de quien compra
+$('#f-puerta').addEventListener('submit', async e => {
+  e.preventDefault(); if (!Cuenta.vale(E.n)) { di(E.n ? dice.textContent : 'Escribe tu nick para entrar.', true); campo.focus(); return; }
+  clearTimeout(E.reloj); const n = E.n, r = E.r || (entrar.textContent = 'Buscando…', await mira()); if (n !== E.n) return; entrar.textContent = 'Entrar en la tienda';
+  if (r.existe === false) { if (Cuenta.unida?.premium || !E.seguro) { E.seguro = true; di(...cuenta(r)); if (!Cuenta.unida?.premium) entrar.textContent = 'Está bien escrito, entrar'; campo.focus(); return; } r.viste = Personaje.muestra(r.nombre); r.cara = Personaje.cara(r.viste); }
+  piel = r.viste; S.yo = {n: r.nombre, s: piel.lienzo.toDataURL(), f: +piel.fino, c: r.cara}; quien = Cuenta.unida ? r : null; pintaMejora(); sale();
+});
+puerta.addEventListener('cancel', e => { e.preventDefault(); sale(); });
+campo.addEventListener('input', escribe); $('#donde').addEventListener('change', () => { donde(); E.n = null; escribe(); campo.focus(); }); $('#campo').addEventListener('click', () => campo.focus());
+addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = $('#muneco').getBoundingClientRect(); if (r.width) figura.mira((e.clientX - r.left - r.width / 2) / (innerWidth / 2), (e.clientY - r.top - r.height * .35) / (innerHeight / 2)); }, {passive: true});
+new IntersectionObserver(l => l.at(-1).isIntersecting ? figura.anda() : figura.para()).observe($('#muneco')); addEventListener('resize', () => { if (quieto.matches) figura.anda(); });
+
+$('#f-dinero').addEventListener('submit', e => { e.preventDefault(); anade('dinero:' + DINERO[S.dinero][0], $('#f-dinero')); });
+document.addEventListener('input', e => {
+  const {name, value: v, id} = e.target; let foco = id;
+  if (name === 'plazo') { S.plazo = +v; pintaPlazo(); } else if (name === 'tengo') { S.de = +v; pintaMejora(); } else if (name === 'quiero') { S.a = +v; pintaMejora(); } else if (name === 'tipo') { S.tipo = v; pintaPrecio(); } else if (id === 'dias') { S.dias = +v; pintaPrecio(); }
+  else if (name === 'filtro') { S.filtro = v; pintaSpawners(); } else if (name === 'caja') { S.caja = v; pintaPremios(); } else if (name?.startsWith('pack-')) { S.packs[name.slice(5)] = +v; pintaPack(name.slice(5)); } else if (name === 'monto') { S.dinero = +v; pintaDinero(); } else return;
+  guardar(); if (document.activeElement?.id !== foco) document.getElementById(foco)?.focus({preventScroll: true});
+});
+
+/* ── Tienda → servidor → Discord: cómo va una compra ── */
+const PASOS = [...$('#camino').children], paso = (i, clase, t) => { PASOS[i].className = clase; PASOS[i].querySelector('span').textContent = t; }, espera = ms => new Promise(r => setTimeout(r, ms)), limpio = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const junta = l => l.length < 2 ? l.join('') : l.length > 3 ? `${l.slice(0, 2).join(', ')} y ${l.length - 2} cosas más` : l.slice(0, -1).join(', ') + ' y ' + l.at(-1);
+const recibo = (lineas, t) => $('#resumen').innerHTML = lineas.map(l => `<li><span>${l.q > 1 ? l.q + ' × ' : ''}${limpio(l.n)}</span><b>${eur(l.c * l.q)}</b></li>`).join('') + `<li><b>Total</b><b>${eur(t)}</b></li>`;
+let fresco = ''; // La última compra tras la que ya se ha vuelto a mirar la cuenta
+let prueba = null; // Un administrador comprando de prueba: {clave, nick}
+const paga = async b => {
+  const lineas = S.c.map(l => ({k: enServidor(l.k), q: l.q})), u = Cuenta.unida;
+  if (!u) { ensena(); return; } if (!prueba && !u.pagar) { aviso('Todavía no se puede pagar: la tienda abre pronto.'); return; }
+  b.disabled = true; b.textContent = prueba ? 'Un momento…' : 'Abriendo la página de pago…';
+  const r = await Cuenta.json('api/pedido', 20000, {nick: S.yo.n, lineas, prueba: prueba?.clave || ''}).catch(() => null); b.disabled = false; b.textContent = 'Ir a pagar';
+  if (!r?.ok) { aviso(r?.d?.error || 'El servidor no contesta. No se ha cobrado nada: prueba otra vez en un momento.'); return; }
+  if (r.d.url) { location.href = r.d.url; return; } S.c = []; cambia(); $('#carrito').close(); sigue(r.d.codigo);
+};
+/* Una compra de verdad: se pregunta al servidor cómo va hasta que llega. */
+const sigue = async codigo => {
+  $('#t-listo').textContent = 'Tu compra'; $('#asi').hidden = $('#vaciar').hidden = true; $('#resumen').innerHTML = ''; $('#n-listo').textContent = ''; paso(0, 'va', 'Comprobando…'); paso(1, '', ''); paso(2, '', ''); if (!$('#listo').open) $('#listo').showModal();
+  for (let i = 0, fin = 0; i < 120 && $('#listo').open; i++) {
+    const r = await Cuenta.json('api/pedido?codigo=' + encodeURIComponent(codigo)).catch(() => null), d = r?.d;
+    if (r?.estado === 404) { paso(0, 'mal', 'No la encontramos'); $('#n-listo').textContent = 'Si has pagado y no te llega, escríbenos con el recibo que te han mandado al correo.'; return; }
+    if (r?.ok) {
+      recibo(d.lineas.map(l => ({...l, c: l.c / 100})), d.total / 100); paso(0, d.pagado ? 'hecho' : 'va', d.pagado ? d.prueba ? 'De prueba, sin pagar' : 'Pagado' : 'Esperando el pago…');
+      if (d.pagado) {
+        if (!fin++ && S.c.length) { S.c = []; cambia(); } const e = d.servidor; paso(1, e === 'entregado' || e === 'espera' ? 'hecho' : e === 'revisar' ? 'mal' : 'va', e === 'entregado' ? `Entregado a ${d.nick}` : e === 'espera' ? 'Te llega al entrar' : e === 'revisar' ? 'Lo mira el equipo' : 'Entregando…');
+        paso(2, d.discord ? 'hecho' : e === 'entregado' && fin < 6 ? 'va' : '', d.discord ? 'Anunciado' : e === 'entregado' && fin < 6 ? 'Anunciando…' : 'Sin anunciar'); $('#t-listo').textContent = e === 'entregado' ? '¡Gracias! Ya lo tienes' : e === 'espera' ? '¡Gracias! Te está esperando' : 'Tu compra';
+        $('#n-listo').textContent = e === 'espera' ? `${d.nick} no ha entrado nunca en el servidor. En cuanto entre, le llega.` : e === 'revisar' ? 'Algo no se ha podido entregar solo. El equipo ya lo sabe y lo va a mirar: no tienes que hacer nada.' : e === 'entregado' ? 'Lo que no quepa en el inventario te espera en /buzon.' : '';
+        if (e === 'entregado' && fresco !== codigo) { fresco = codigo; if (S.yo) { Cuenta.olvida(S.yo.n); pregunta(); } }
+        if (e === 'espera' || e === 'revisar' || e === 'entregado' && (d.discord || fin > 6)) return;
+      }
+    }
+    await espera(i < 15 ? 1000 : 3000);
+  }
+};
+/* Sin servidor: cómo se verá, con lo que hay en el carrito. */
+const ensena = async () => {
+  const L = S.c.map(l => ({...info(l.k), q: l.q, t: l.k.split(':')[0]})), n = limpio(S.yo.n), nombre = l => limpio((l.q > 1 ? l.q + ' × ' : '') + l.n + (l.t === 'rango' ? ' · ' + l.d : '')), D = L.filter(l => ['rango', 'mejora', 'kit'].includes(l.t));
+  $('#t-listo').textContent = 'Así irá tu compra'; recibo(L.map(l => ({n: l.n, q: l.q, c: l.p})), total()); $('#asi').hidden = $('#vaciar').hidden = false; $('#carrito').close(); $('#listo').showModal();
+  $('#asi-chat').innerHTML = `<b>NuviaMC</b> <i>»</i> <em>${n}</em> apoya al servidor con <strong>${junta(L.map(nombre))}</strong>. ¡Gracias!`; $('#asi-disc').hidden = !D.length; $('#asi-disc span').innerHTML = `🛒 <b>${n}</b> apoya al servidor con <b>${D.map(nombre).join(', ')}</b>. ¡Gracias!`;
+  $('#n-listo').textContent = 'Vista previa: es un ejemplo de lo que verá quien compre. No se ha cobrado ni enviado nada.'; for (let i = 0; i < 3; i++) paso(i, '', '');
+  for (const [i, ms, t] of [[0, 500, 'Pagado'], [1, 900, `Entregado a ${S.yo.n}`], [2, 700, D.length ? 'Anunciado' : 'Sin anunciar']]) { paso(i, 'va', ''); await espera(quieto.matches ? 0 : ms); paso(i, i === 2 && !D.length ? '' : 'hecho', t); }
+};
+
+/* ── Tu cuenta: unida al servidor y a Discord ── */
+let quien = null; // Lo que el servidor sabe de quien compra
+const diDiscord = r => { const u = Cuenta.unida; $('#u-discord').textContent = !u ? 'Aquí saldrá si la tienes unida' : r?.discord ? 'Unida: tus roles se ponen solos' : !u.unir ? 'Ahora mismo no se puede unir' : r?.aqui ? 'Sin unir' : 'Se puede unir cuando hayas entrado'; $('#unir').hidden = !u?.unir || !r?.aqui || r.discord; };
+const cuentame = async () => {
+  const u = Cuenta.unida, n = S.yo.n, d = $('#cuenta'), r = quien; $('#u-servidor').textContent = !u ? 'Aquí saldrán tu rango y los días que te quedan' : r?.aqui ? r.rango ? `${RANGOS.find(x => x.id === r.rango.id)?.n || 'Con rango'}${r.rango.dias ? `, ${r.rango.dias === 1 ? 'queda 1 día' : `quedan ${r.rango.dias} días`}` : ', para siempre'}` : 'Ya has entrado. Sin rango' : 'Todavía no has entrado';
+  diDiscord(r); $('#n-cuenta').textContent = u ? '' : 'Vista previa: esto se rellena solo cuando la tienda está en marcha dentro del servidor.'; const e = $('#ir-discord'); e.hidden = !u?.discord; if (u?.discord) { e.href = u.discord; e.target = '_blank'; e.rel = 'noopener'; } d.showModal();
+  while (u && d.open) { await espera(4000); if (!d.open || S.yo?.n !== n) return; const x = await Cuenta.json('api/cuenta?nick=' + encodeURIComponent(n)).catch(() => null); if (x?.ok) { if (x.d.discord && !quien?.discord) $('#n-cuenta').textContent = '¡Hecho! Tu cuenta y tu Discord ya están unidos.'; quien = {...quien, aqui: x.d.aqui, rango: x.d.rango || null, discord: !!x.d.discord}; diDiscord(quien); } }
+};
+const une = async b => {
+  b.disabled = true; const r = await Cuenta.json('api/discord', 8000, {nick: S.yo.n}).catch(() => null); b.disabled = false;
+  $('#n-cuenta').textContent = r?.d?.enviado ? 'Te hemos mandado un código al chat del juego. Escríbelo en nuestro Discord con la orden /vincular.' : r?.d?.error || 'Entra al servidor y escribe /vincular. Te da un código: ponlo en nuestro Discord con la orden /vincular.';
+};
+const pregunta = async () => { const n = S.yo?.n; quien = null; if (!Cuenta.unida || !n) { pintaMejora(); return; } const r = await Cuenta.busca(n).catch(() => null); if (S.yo?.n !== n) return; quien = r; pintaMejora(); if (r?.skin) { piel = r.skin; Object.assign(S.yo, {s: piel.lienzo.toDataURL(), f: +piel.fino, c: Personaje.cara(piel)}); guardar(); pintaYo(); if (!puerta.open) figura.pon(piel); } };
+
+/* ── Lo que dice el servidor: precios, quién hay y si ya se puede pagar ── */
+const conecta = u => {
+  const P = u.precios || {}, c = k => (P[k] || 0) / 100; simbolo = u.simbolo || '€'; minimo = (u.minimo || 100) / 100;
+  RANGOS.forEach(r => { r.p = ['30', '90', 'siempre'].map(t => c(`rango:${r.id}:${t}`)); }); KITS.forEach(k => { k.p = c('kit:' + k.id); }); RECO.forEach(k => { k.p = c('recolector:' + k.id); }); SPAWNERS.forEach(x => { x[3] = c('spawner:' + x[0]); });
+  LLAVES.forEach(k => { for (const q in k.p) k.p[q] = c(`llave:${k.id}:${q}`); }); DINERO.splice(0, DINERO.length, ...Object.keys(P).filter(k => /^dinero:\d+$/.test(k)).map(k => [+k.slice(7), c(k)]).sort((a, b) => a[0] - b[0]).slice(0, 5));
+  for (const [q, hay] of [['#kits', KITS.some(k => k.p)], ['#recolectores', RECO.some(k => k.p)], ['#spawners', SPAWNERS.some(x => x[3])], ['#llaves', LLAVES.some(k => Object.values(k.p).some(Boolean))], ['#dinero', DINERO.length > 0]]) $(q).hidden = document.querySelectorAll(`a[href="${q}"]`).forEach(a => { a.hidden = !hay; }) || !hay;
+  S.c = S.c.filter(l => info(l.k)); const g = $('#gente'); g.hidden = !u.gente; g.textContent = u.gente === 1 ? 'Ahora mismo hay 1 persona jugando' : `Ahora mismo hay ${u.gente} personas jugando`;
+  $('#nota').hidden = u.pagar; $('#nota').textContent = 'Todavía no se puede pagar: abrimos pronto.'; $('#contacto').hidden = false; $('#contacto').textContent = [u.ip && 'IP del servidor: ' + u.ip, u.discord && 'Discord: ' + u.discord.replace(/^https?:\/\//, '')].filter(Boolean).join(' · ') || 'Entra al servidor y escribe /ayuda si necesitas algo.';
+  menu(); pintaTodo();
+};
+const deVuelta = async () => {
+  const u = await unida, q = new URLSearchParams(location.search), pedido = q.get('pedido'); let clave = q.get('prueba'); if (q.size && /^https?:$/.test(location.protocol)) history.replaceState(null, '', location.pathname + location.hash);
+  if (!u) return; conecta(u); pregunta(); try { clave ||= sessionStorage.getItem('nuviamc-prueba'); } catch {}
+  if (clave) {
+    const r = await Cuenta.json('api/prueba?clave=' + encodeURIComponent(clave)).catch(() => null); try { r?.ok ? sessionStorage.setItem('nuviamc-prueba', clave) : sessionStorage.removeItem('nuviamc-prueba'); } catch {}
+    if (r?.ok) { prueba = {clave, nick: r.d.nick}; $('#cinta').hidden = false; $('#cinta').textContent = `Compra de prueba: no se cobra nada y le llega de verdad a ${prueba.nick}`; $('#nota').hidden = true; if (S.yo?.n !== prueba.nick || !S.dentro) { S.yo = null; abre(); campo.value = prueba.nick; E.n = null; escribe(); campo.readOnly = true; $('#donde').disabled = true; } } else if (q.get('prueba')) aviso(r?.d?.error || 'El enlace de prueba ya no vale.');
+  }
+  if (pedido) { if (puerta.open) { S.dentro = true; puerta.close(); $('#tienda').append($('#muneco')); figura.vista(15); figura.pon(piel); sombras[1].hidden = false; } sigue(pedido); }
+};
+
+/* ── El sol recorre el menú según bajas; de noche sale la luna ── */
+let enlaces, partes; const menu = () => { enlaces = [...$('#secciones').children].filter(a => !a.hidden); partes = enlaces.map(a => $(a.hash)); actual = -2; }; const astro = $('#astro'), cab = $('#cabecera'), nav = $('#secciones'); let actual = -2, pedido = 0; menu();
+const mueve = () => {
+  pedido = 0; const m = innerHeight * .42, y = partes.map(p => p.getBoundingClientRect().top - m); let i = -1; y.forEach((v, k) => { if (v <= 0) i = k; }); if ($('#ayuda').getBoundingClientRect().top - m <= 0) i = enlaces.length;
+  const L = nav.getBoundingClientRect(), centro = k => { const r = enlaces[Math.max(0, Math.min(enlaces.length - 1, k))].getBoundingClientRect(); return Math.max(L.left + 18, Math.min(L.right - 18, r.left + r.width / 2)); }, k = Math.min(i, enlaces.length - 1);
+  let x; if (i < 0) { const t = Math.min(1, scrollY / Math.max(1, scrollY + y[0])); x = L.left + 18 + (centro(0) - L.left - 18) * t; } else if (k < enlaces.length - 1) { const t = -y[k] / (y[k + 1] - y[k]), s = t < .7 ? 0 : (t - .7) / .3; x = centro(k) + (centro(k + 1) - centro(k)) * s; } else x = centro(k);
+  astro.style.transform = `translateX(${x}px)`;
+  if (i !== actual) { actual = i; enlaces.forEach((a, j) => j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); cab.classList.toggle('noche', ['#spawners', '#llaves'].includes(enlaces[i]?.hash)); if (enlaces[i] && nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: enlaces[i].offsetLeft - nav.clientWidth / 2 + enlaces[i].offsetWidth / 2, behavior: quieto.matches ? 'auto' : 'smooth'}); }
+};
+const pide = () => { pedido ||= requestAnimationFrame(mueve); }; addEventListener('scroll', pide, {passive: true}); addEventListener('resize', pide); nav.addEventListener('scroll', pide, {passive: true});
+
+/* ── Arranque: lo guardado en este navegador o lo de antes de una versión nueva ── */
+const pintaTodo = () => { pintaRangos(); pintaPlazo(); pintaMejora(); pintaKits(); pintaReco(); pintaSpawners(); pintaLlaves(); LLAVES.forEach(k => pintaPack(k.id)); pintaPremios(); pintaMontos(); pintaDinero(); pintaCarrito(); mueve(); };
+const arranca = d => {
+  let v = d?.S; if (!v) try { v = JSON.parse(localStorage.getItem('nuviamc-tienda')); } catch {}
+  if (v && typeof v === 'object') { const ent = (x, a, b, z) => Number.isInteger(x) && x >= a && x <= b ? x : z; const y = v.yo || (v.nick && {n: v.nick}); S.dentro = !!d?.S?.dentro; S.yo = y && typeof y.n === 'string' && Cuenta.vale(y.n) ? {n: y.n, s: /^data:image\/png;base64,[\w+/=]+$/.test(y.s) ? y.s : '', f: y.f ? 1 : 0, c: /^data:image\/png;base64,[\w+/=]+$/.test(y.c) ? y.c : ''} : null; S.c = (Array.isArray(v.c) ? v.c : []).filter(l => l && info(l.k)).map(l => ({k: l.k, q: ent(l.q, 1, 99, 1)})); S.plazo = ent(v.plazo, 0, 2, 0); S.de = ent(v.de, 0, RANGOS.length - 2, 0); S.a = ent(v.a, 1, RANGOS.length - 1, 1); S.tipo = v.tipo === 'siempre' ? 'siempre' : 'dias'; S.dias = ent(v.dias, 1, 90, 18); S.dinero = ent(v.dinero, 0, 4, 3); if (LLAVES.some(k => k.id === v.caja)) S.caja = v.caja; for (const k in S.packs) if ([1, 5, 10].includes(v.packs?.[k])) S.packs[k] = v.packs[k]; }
+  pintaTodo(); document.fonts?.ready.then(pide);
+  try { S.dentro ||= !!sessionStorage.getItem('nuviamc-dentro'); } catch {}
+  const listo = () => { if (S.yo) { S.yo.c ||= Personaje.cara(piel); S.yo.s ||= piel.lienzo.toDataURL(); } pintaYo(); if (S.dentro) { puerta.close(); $('#tienda').append($('#muneco')); figura.vista(15); figura.pon(piel); sombras[1].hidden = false; figura.anda(); } else abre(); deVuelta(); };
+  if (S.yo?.s) { const i = new Image(); i.onload = () => { const l = Personaje.lee(i); piel = l ? {lienzo: l.lienzo, fino: !!S.yo.f} : Personaje.muestra(S.yo.n); listo(); }; i.onerror = () => { piel = Personaje.muestra(S.yo.n); listo(); }; i.src = S.yo.s; } else { if (S.yo) piel = Personaje.muestra(S.yo.n); listo(); }
+};
+const caliente = window.claude?.hot; caliente?.snapshot?.(() => ({S})); caliente?.ready ? caliente.ready(arranca) : arranca(caliente?.data ?? {});
+addEventListener('claude:export', e => e.detail.setRows('#l-spawners', SPAWNERS.map(s => ({Spawner: s[1], Suelta: s[2], Precio: eur(s[3])}))));
+}
+</script>
+</body>
+</html>
