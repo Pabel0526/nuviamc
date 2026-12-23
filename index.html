@@ -491,7 +491,7 @@ const cuenta = r => {
   if (r.existe === false) return [Cuenta.bedrock(r.nombre) ? 'No encontramos ese nombre en Bedrock. Escríbelo como sale en tu perfil de Xbox.' : 'No hay ninguna cuenta de Java con ese nick. Míralo bien, o elige Bedrock si juegas en móvil o consola.', true];
   if (r.muestra) return [r.skin ? `Así sale una cuenta de verdad. En esta vista previa solo está cargada la de ${r.nombre}; en la web de verdad sale la de cualquiera.` : 'Vista previa: Claude no deja cargar skins de fuera, así que sale una de muestra. En la web de verdad sale la tuya.'];
   if (r.aqui) return ['Te conocemos: ya has jugado en NuviaMC.']; if (r.aqui === false) return ['Cuenta encontrada. Aún no has entrado en NuviaMC: lo que compres te estará esperando.'];
-  if (r.existe === null) return ['Ahora no se puede comprobar tu cuenta, pero puedes entrar igual.'];
+  if (r.existe === null) return ['Ahora no podemos comprobar ese nombre. Si está bien escrito, entra igual.'];
   return [r.skin ? 'Esta es tu cuenta.' : 'Cuenta encontrada. Tu skin saldrá aquí cuando hayas entrado al servidor.'];
 };
 const mira = async () => {
@@ -502,7 +502,7 @@ const escribe = () => {
   if (/^\s*\./.test(campo.value)) { $('#donde-bedrock').checked = true; campo.value = campo.value.replace(/^[\s.]+/, ''); donde(); } // Un punto delante solo lo lleva Bedrock
   const n = Cuenta.nombre(campo.value, esBedrock()); if (n === E.n) return; Object.assign(E, {n, r: null, seguro: false}); E.turno++; clearTimeout(E.reloj); entrar.textContent = 'Entrar en la tienda'; placa.textContent = n;
   if (n && !Cuenta.vale(n)) { viste(NUBE, CARA_NUBE); di(esBedrock() ? 'Un nombre de Bedrock solo lleva letras, números y espacios.' : 'En Java un nick solo lleva letras sin tilde, números y guiones bajos.', true); return; }
-  if (n.length < 3) { viste(NUBE, CARA_NUBE); pista(); return; } di('Buscando…'); E.reloj = setTimeout(mira, 220);
+  if (n.length < 3) { viste(NUBE, CARA_NUBE); pista(); return; } di('Buscando…'); E.reloj = setTimeout(mira, esBedrock() ? 450 : 220);
 };
 const donde = () => { const b = esBedrock(); $('#punto').hidden = !b; $('#l-nick').textContent = b ? 'Tu nombre en Bedrock' : 'Tu nick'; campo.placeholder = b ? 'Como sale en Xbox' : 'Como sale en el juego'; };
 const abre = (t, luego = null) => {

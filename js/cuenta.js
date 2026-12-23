@@ -23,9 +23,10 @@ const Cuenta = (() => {
       return {nombre: quien, existe: p ? true : null, skin: await primera(p && https(p.skin_texture), 'https://minotar.net/skin/' + quien, 'https://mc-heads.net/skin/' + quien)};
     },
     async bedrock(n) {
-      const r = await json('https://playerdb.co/api/player/xbox/' + encodeURIComponent(n.slice(1).replace(/_/g, ' '))).catch(() => null), id = r?.d?.data?.player?.id;
-      if (r?.d?.code === 'xbox.not_found') return {nombre: n, existe: false, skin: null};
-      if (!/^\d+$/.test(id || '')) return {nombre: n, existe: null, skin: null};
+      // GeyserMC conoce a quien haya entrado alguna vez en un servidor con Geyser, que es quien tiene skin; de los demás, PlayerDB dice si existen
+      const quien = encodeURIComponent(n.slice(1).replace(/_/g, ' ')), g = await json('https://api.geysermc.org/v2/xbox/xuid/' + quien).catch(() => null); let id = String(g?.d?.xuid || '');
+      if (!/^\d+$/.test(id)) { const r = await json('https://playerdb.co/api/player/xbox/' + quien).catch(() => null); if (r?.d?.code === 'xbox.not_found') return {nombre: n, existe: false, skin: null}; id = String(r?.d?.data?.player?.id || ''); }
+      if (!/^\d+$/.test(id)) return {nombre: n, existe: null, skin: null};
       const s = await json('https://api.geysermc.org/v2/skin/' + id).catch(() => null), t = s?.d?.texture_id;
       return {nombre: n, existe: true, skin: /^[0-9a-f]+$/.test(t || '') ? await primera('https://textures.minecraft.net/texture/' + t) : null};
     }
@@ -51,6 +52,6 @@ const Cuenta = (() => {
     visto.set(k, p); p.then(r => { if (r.existe === null && !claude) visto.delete(k); }, () => visto.delete(k)); return p;
   };
   /** ¿La está sirviendo el servidor de NuviaMC? Lo que diga de sí mismo, o null. */
-  const une = async () => { if (claude || !/^https?:$/.test(location.protocol)) return null; try { const r = await json('api/estado', 4000); unida = r.ok && r.d?.nuviamc ? r.d : null; } catch { unida = null; } return unida; };
+  const une = async () => { if (true || !/^https?:$/.test(location.protocol)) return null; try { const r = await json('api/estado', 4000); unida = r.ok && r.d?.nuviamc ? r.d : null; } catch { unida = null; } return unida; };
   return {nombre, vale, bedrock, busca, une, olvida: n => visto.delete(n.toLowerCase()), json, claude, get unida() { return unida; }};
 })();
