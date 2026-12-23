@@ -489,7 +489,7 @@ const viste = (skin, cara, salta) => { figura.pon(skin); $('#cara').src = cara; 
 const pista = () => di(esBedrock() ? 'Tu nombre de Xbox. El punto de delante lo ponemos nosotros: así te llama el servidor.' : 'Si juegas en móvil o consola, elige Bedrock.');
 const cuenta = r => {
   if (r.existe === false) return [Cuenta.bedrock(r.nombre) ? 'No encontramos ese nombre en Bedrock. Escríbelo como sale en tu perfil de Xbox.' : 'No hay ninguna cuenta de Java con ese nick. Míralo bien, o elige Bedrock si juegas en móvil o consola.', true];
-  if (r.muestra) return [r.skin ? `Así sale una cuenta de verdad. En esta vista previa solo está cargada la de ${r.nombre}; en la web de verdad sale la de cualquiera.` : 'Vista previa: Claude no deja cargar skins de fuera, así que sale una de muestra. En la web de verdad sale la tuya.'];
+  if (r.muestra) return [r.skin ? `Así sale una cuenta de verdad. Aquí dentro solo está cargada la de ${r.nombre}; en pabel0526.github.io/nuviamc sale la de cualquiera.` : 'Claude no deja cargar skins de fuera, así que aquí sale una de muestra. La tuya, en pabel0526.github.io/nuviamc.'];
   if (r.aqui) return ['Te conocemos: ya has jugado en NuviaMC.']; if (r.aqui === false) return ['Cuenta encontrada. Aún no has entrado en NuviaMC: lo que compres te estará esperando.'];
   if (r.existe === null) return ['Ahora no podemos comprobar ese nombre. Si está bien escrito, entra igual.'];
   return [r.skin ? 'Esta es tu cuenta.' : 'Cuenta encontrada. Tu skin saldrá aquí cuando hayas entrado al servidor.'];
